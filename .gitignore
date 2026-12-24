@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+data/internal_restricted/
+data/public/amr_hunter_db_final.db
+data/public/who_v3_tbprofiler_mutations.json

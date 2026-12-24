@@ -1,0 +1,429 @@
+isolate_id,bdq_phenotype,y_R,mgit_mic,bdq_mut,who_v2_class,who_v2_R
+KZN_001,R,1,4.0,WT,Wild-type,0
+KZN_002,R,1,2.0,Rv0678 Asp47fs,Associated with BDQ-R,1
+KZN_003,R,1,2.0,Rv0678 Asp47fs,Associated with BDQ-R,1
+KZN_004,R,1,2.0,Rv0678 Asp47fs,Associated with BDQ-R,1
+KZN_005,R,1,4.0,Rv0678 Asp47fs,Associated with BDQ-R,1
+KZN_006,R,1,4.0,Rv0678 Asp47fs,Associated with BDQ-R,1
+KZN_007,R,1,4.0,Rv0678 Asp47fs,Associated with BDQ-R,1
+KZN_008,R,1,4.0,Rv0678 Asp47fs,Associated with BDQ-R,1
+KZN_009,R,1,8.0,Rv0678 Asp47fs,Associated with BDQ-R,1
+KZN_010,R,1,8.0,Rv0678 Asp47fs,Associated with BDQ-R,1
+KZN_011,R,1,2.0,Rv0678 Glu49fs,Associated with BDQ-R,1
+KZN_012,R,1,2.0,Rv0678 Glu49fs,Associated with BDQ-R,1
+KZN_013,R,1,2.0,Rv0678 Glu49fs,Associated with BDQ-R,1
+KZN_014,R,1,2.0,Rv0678 Glu49fs,Associated with BDQ-R,1
+KZN_015,R,1,4.0,Rv0678 Glu49fs,Associated with BDQ-R,1
+KZN_016,R,1,4.0,Rv0678 Glu49fs,Associated with BDQ-R,1
+KZN_017,R,1,4.0,Rv0678 Glu49fs,Associated with BDQ-R,1
+KZN_018,R,1,4.0,Rv0678 Glu49fs,Associated with BDQ-R,1
+KZN_019,R,1,8.0,Rv0678 Glu49fs,Associated with BDQ-R,1
+KZN_020,R,1,2.0,Rv0678 Ile67fs,Associated with BDQ-R,1
+KZN_021,R,1,4.0,Rv0678 Ile67fs,Associated with BDQ-R,1
+KZN_022,R,1,4.0,Rv0678 Ile67fs,Associated with BDQ-R,1
+KZN_023,R,1,4.0,Rv0678 Ile67fs,Associated with BDQ-R,1
+KZN_024,R,1,4.0,Rv0678 Ile67fs,Associated with BDQ-R,1
+KZN_025,R,1,4.0,Rv0678 Ile67fs,Associated with BDQ-R,1
+KZN_026,R,1,4.0,Rv0678 Ile67fs,Associated with BDQ-R,1
+KZN_027,R,1,8.0,Rv0678 Ile67fs,Associated with BDQ-R,1
+KZN_028,R,1,8.0,Rv0678 Ile67fs,Associated with BDQ-R,1
+KZN_029,R,1,2.0,Rv0678 Met146Thr,Associated with BDQ-R,1
+KZN_030,R,1,2.0,Rv0678 Gln51fs+Rv0678 Glu49fs+Rv0678 Glu104Lys,Associated with BDQ-R,1
+KZN_031,R,1,2.0,Rv0678 Leu32Ser,Associated with BDQ-R interim,1
+KZN_032,R,1,2.0,Rv0678 Leu32Ser,Associated with BDQ-R interim,1
+KZN_033,R,1,4.0,Rv0678 Leu32Ser,Associated with BDQ-R interim,1
+KZN_034,R,1,4.0,Rv0678 Leu32Ser,Associated with BDQ-R interim,1
+KZN_035,R,1,4.0,Rv0678 Leu32Ser,Associated with BDQ-R interim,1
+KZN_036,R,1,4.0,Rv0678 Leu32Ser,Associated with BDQ-R interim,1
+KZN_037,R,1,2.0,Rv0678 Gly121Arg+Rv0678 c.-11C>A,Associated with BDQ-R interim,1
+KZN_038,R,1,2.0,Rv0678 Pro48fs,Associated with BDQ-R interim,1
+KZN_039,R,1,4.0,Rv0678 Pro48fs,Associated with BDQ-R interim,1
+KZN_040,R,1,2.0,Rv0678 Glu55fs,Associated with BDQ-R interim,1
+KZN_041,R,1,2.0,Rv0678 Glu55fs,Associated with BDQ-R interim,1
+KZN_042,R,1,4.0,Rv0678 Arg30fs,Associated with BDQ-R interim,1
+KZN_043,R,1,2.0,Rv0678 Asp165fs,Associated with BDQ-R interim,1
+KZN_044,R,1,2.0,Rv0678 Leu142fs,Associated with BDQ-R interim,1
+KZN_045,R,1,4.0,Rv0678 Leu142fs,Associated with BDQ-R interim,1
+KZN_046,R,1,4.0,Rv0678 Leu142fs,Associated with BDQ-R interim,1
+KZN_047,R,1,4.0,Rv0678 Leu142fs,Associated with BDQ-R interim,1
+KZN_048,R,1,4.0,Rv0678 Leu142fs,Associated with BDQ-R interim,1
+KZN_049,R,1,4.0,Rv0678 Leu142fs,Associated with BDQ-R interim,1
+KZN_050,R,1,4.0,Rv0678 Leu142fs,Associated with BDQ-R interim,1
+KZN_051,R,1,8.0,Rv0678 Leu142fs,Associated with BDQ-R interim,1
+KZN_052,R,1,8.0,Rv0678 Leu142fs,Associated with BDQ-R interim,1
+KZN_053,R,1,4.0,Rv0678 Gln159fs,Associated with BDQ-R interim,1
+KZN_054,R,1,4.0,Rv0678 Gln159fs,Associated with BDQ-R interim,1
+KZN_055,R,1,4.0,Rv0678 Gln159fs,Associated with BDQ-R interim,1
+KZN_056,R,1,4.0,Rv0678 Arg72fs,Associated with BDQ-R interim,1
+KZN_057,R,1,4.0,Rv0678 Cys46fs+Rv0678 Asp47Glu,Associated with BDQ-R interim,1
+KZN_058,R,1,4.0,Rv0678 Cys46fs+Rv0678 Asp47Glu,Associated with BDQ-R interim,1
+KZN_059,R,1,4.0,Rv0678 Cys46fs+Rv0678 Asp47Glu,Associated with BDQ-R interim,1
+KZN_060,R,1,8.0,Rv0678 Cys46fs+Rv0678 Asp47Glu,Associated with BDQ-R interim,1
+KZN_061,R,1,2.0,Rv0678 Glu138fs,Associated with BDQ-R interim,1
+KZN_062,R,1,4.0,Rv0678 Tyr92Cys,Uncertain significance,0
+KZN_063,R,1,4.0,Rv0678 Arg89Leu,Uncertain significance,0
+KZN_064,R,1,4.0,Rv0678 Arg89Leu,Uncertain significance,0
+KZN_065,R,1,2.0,Rv0678 Gly65Arg,Uncertain significance,0
+KZN_066,R,1,4.0,Rv0678 Thr58Pro,Uncertain significance,0
+KZN_067,R,1,8.0,Rv0678 Thr58Pro,Uncertain significance,0
+KZN_068,R,1,8.0,Rv0678 Thr58Pro,Uncertain significance,0
+KZN_069,R,1,4.0,Rv0678 Leu60Pro,Uncertain significance,0
+KZN_070,R,1,4.0,Rv0678 Met139Ile,Uncertain significance,0
+KZN_071,R,1,4.0,Rv0678 Met139Ile,Uncertain significance,0
+KZN_072,R,1,8.0,Rv0678 Met139Ile,Uncertain significance,0
+KZN_073,R,1,4.0,Rv0678 Phe93Leu,Uncertain significance,0
+KZN_074,R,1,4.0,Rv0678 Upstream_ins,Not classified,0
+KZN_075,R,1,4.0,Rv0678 Gly25Ser,Not classified,0
+KZN_076,R,1,8.0,Rv0678 Val1Leu,Not classified,0
+KZN_077,R,1,4.0,Rv0678 Gly66Trp,Not classified,0
+KZN_078,R,1,2.0,pepQ Val273fs,Associated with BDQ-R interim,1
+KZN_079,R,1,4.0,pepQ Val273fs,Associated with BDQ-R interim,1
+KZN_080,R,1,8.0,Rv0678 Asp47fs+Rv0678 Phe79Leu+pepQ Ser200Leu,Associated with BDQ-R,1
+KZN_081,R,1,4.0,Rv0678 Leu142fs+pepQ Val79_Gly80ins,Associated with BDQ-R interim,1
+KZN_082,R,1,4.0,Rv0678 Arg156*+pepQ Ala87fs,Associated with BDQ-R interim,1
+KZN_083,R,1,8.0,Rv0678 Glu49fs+atpE Asp28Asn,Associated with BDQ-R,1
+KZN_084,R,1,8.0,Rv0678 Glu49fs+atpE Asp28Asn,Associated with BDQ-R,1
+KZN_085,R,1,2.0,Rv1979c Glu38Asp,Uncertain significance,0
+KZN_086,R,1,2.0,Rv1979c Glu38Asp,Uncertain significance,0
+KZN_087,R,1,4.0,Rv1979c Glu38Asp,Uncertain significance,0
+KZN_088,R,1,4.0,Rv1979c Arg409Gln,Uncertain significance,0
+KZN_089,S,0,1.0,Rv0678 Met139Ile,Uncertain significance,0
+KZN_090,S,0,0.25,Rv0678 Pro48fs,Associated with BDQ-R interim,1
+KZN_091,S,0,1.0,Rv0678 Leu95fs,Associated with BDQ-R interim,1
+KZN_092,S,0,1.0,Rv0678 Leu83fs,Associated with BDQ-R interim,1
+KZN_093,S,0,0.25,Rv0678 c.-11C>A,Not classified,0
+KZN_094,S,0,0.25,Rv0678 c.-11C>A,Not classified,0
+KZN_095,S,0,0.5,Rv0678 Pro48Ser,Not classified,0
+KZN_096,S,0,0.25,WT,Wild-type,0
+KZN_097,S,0,0.25,WT,Wild-type,0
+KZN_098,S,0,0.25,WT,Wild-type,0
+KZN_099,S,0,0.25,WT,Wild-type,0
+KZN_100,S,0,0.25,WT,Wild-type,0
+KZN_101,S,0,0.25,WT,Wild-type,0
+KZN_102,S,0,0.25,WT,Wild-type,0
+KZN_103,S,0,0.25,WT,Wild-type,0
+KZN_104,S,0,0.25,WT,Wild-type,0
+KZN_105,S,0,0.25,WT,Wild-type,0
+KZN_106,S,0,0.25,WT,Wild-type,0
+KZN_107,S,0,0.25,WT,Wild-type,0
+KZN_108,S,0,0.25,WT,Wild-type,0
+KZN_109,S,0,0.25,WT,Wild-type,0
+KZN_110,S,0,0.25,WT,Wild-type,0
+KZN_111,S,0,0.25,WT,Wild-type,0
+KZN_112,S,0,0.25,WT,Wild-type,0
+KZN_113,S,0,0.25,WT,Wild-type,0
+KZN_114,S,0,0.25,WT,Wild-type,0
+KZN_115,S,0,0.25,WT,Wild-type,0
+KZN_116,S,0,0.25,WT,Wild-type,0
+KZN_117,S,0,0.25,WT,Wild-type,0
+KZN_118,S,0,0.25,WT,Wild-type,0
+KZN_119,S,0,0.25,WT,Wild-type,0
+KZN_120,S,0,0.25,WT,Wild-type,0
+KZN_121,S,0,0.25,WT,Wild-type,0
+KZN_122,S,0,0.25,WT,Wild-type,0
+KZN_123,S,0,0.25,WT,Wild-type,0
+KZN_124,S,0,0.25,WT,Wild-type,0
+KZN_125,S,0,0.25,WT,Wild-type,0
+KZN_126,S,0,0.25,WT,Wild-type,0
+KZN_127,S,0,0.25,WT,Wild-type,0
+KZN_128,S,0,0.25,WT,Wild-type,0
+KZN_129,S,0,0.25,WT,Wild-type,0
+KZN_130,S,0,0.25,WT,Wild-type,0
+KZN_131,S,0,0.25,WT,Wild-type,0
+KZN_132,S,0,0.25,WT,Wild-type,0
+KZN_133,S,0,0.25,WT,Wild-type,0
+KZN_134,S,0,0.25,WT,Wild-type,0
+KZN_135,S,0,0.25,WT,Wild-type,0
+KZN_136,S,0,0.25,WT,Wild-type,0
+KZN_137,S,0,0.25,WT,Wild-type,0
+KZN_138,S,0,0.25,WT,Wild-type,0
+KZN_139,S,0,0.25,WT,Wild-type,0
+KZN_140,S,0,0.25,WT,Wild-type,0
+KZN_141,S,0,0.25,WT,Wild-type,0
+KZN_142,S,0,0.25,WT,Wild-type,0
+KZN_143,S,0,0.25,WT,Wild-type,0
+KZN_144,S,0,0.25,WT,Wild-type,0
+KZN_145,S,0,0.25,WT,Wild-type,0
+KZN_146,S,0,0.25,WT,Wild-type,0
+KZN_147,S,0,0.25,WT,Wild-type,0
+KZN_148,S,0,0.25,WT,Wild-type,0
+KZN_149,S,0,0.25,WT,Wild-type,0
+KZN_150,S,0,0.25,WT,Wild-type,0
+KZN_151,S,0,0.25,WT,Wild-type,0
+KZN_152,S,0,0.25,WT,Wild-type,0
+KZN_153,S,0,0.25,WT,Wild-type,0
+KZN_154,S,0,0.25,WT,Wild-type,0
+KZN_155,S,0,0.25,WT,Wild-type,0
+KZN_156,S,0,0.25,WT,Wild-type,0
+KZN_157,S,0,0.25,WT,Wild-type,0
+KZN_158,S,0,0.25,WT,Wild-type,0
+KZN_159,S,0,0.25,WT,Wild-type,0
+KZN_160,S,0,0.25,WT,Wild-type,0
+KZN_161,S,0,0.25,WT,Wild-type,0
+KZN_162,S,0,0.25,WT,Wild-type,0
+KZN_163,S,0,0.25,WT,Wild-type,0
+KZN_164,S,0,0.25,WT,Wild-type,0
+KZN_165,S,0,0.25,WT,Wild-type,0
+KZN_166,S,0,0.25,WT,Wild-type,0
+KZN_167,S,0,0.25,WT,Wild-type,0
+KZN_168,S,0,0.25,WT,Wild-type,0
+KZN_169,S,0,0.25,WT,Wild-type,0
+KZN_170,S,0,0.25,WT,Wild-type,0
+KZN_171,S,0,0.25,WT,Wild-type,0
+KZN_172,S,0,0.25,WT,Wild-type,0
+KZN_173,S,0,0.25,WT,Wild-type,0
+KZN_174,S,0,0.25,WT,Wild-type,0
+KZN_175,S,0,0.25,WT,Wild-type,0
+KZN_176,S,0,0.25,WT,Wild-type,0
+KZN_177,S,0,0.25,WT,Wild-type,0
+KZN_178,S,0,0.25,WT,Wild-type,0
+KZN_179,S,0,0.25,WT,Wild-type,0
+KZN_180,S,0,0.25,WT,Wild-type,0
+KZN_181,S,0,0.25,WT,Wild-type,0
+KZN_182,S,0,0.25,WT,Wild-type,0
+KZN_183,S,0,0.25,WT,Wild-type,0
+KZN_184,S,0,0.25,WT,Wild-type,0
+KZN_185,S,0,0.25,WT,Wild-type,0
+KZN_186,S,0,0.25,WT,Wild-type,0
+KZN_187,S,0,0.25,WT,Wild-type,0
+KZN_188,S,0,0.25,WT,Wild-type,0
+KZN_189,S,0,0.25,WT,Wild-type,0
+KZN_190,S,0,0.25,WT,Wild-type,0
+KZN_191,S,0,0.25,WT,Wild-type,0
+KZN_192,S,0,0.25,WT,Wild-type,0
+KZN_193,S,0,0.25,WT,Wild-type,0
+KZN_194,S,0,0.25,WT,Wild-type,0
+KZN_195,S,0,0.25,WT,Wild-type,0
+KZN_196,S,0,0.25,WT,Wild-type,0
+KZN_197,S,0,0.25,WT,Wild-type,0
+KZN_198,S,0,0.25,WT,Wild-type,0
+KZN_199,S,0,0.25,WT,Wild-type,0
+KZN_200,S,0,0.25,WT,Wild-type,0
+KZN_201,S,0,0.25,WT,Wild-type,0
+KZN_202,S,0,0.25,WT,Wild-type,0
+KZN_203,S,0,0.25,WT,Wild-type,0
+KZN_204,S,0,0.25,WT,Wild-type,0
+KZN_205,S,0,0.25,WT,Wild-type,0
+KZN_206,S,0,0.25,WT,Wild-type,0
+KZN_207,S,0,0.25,WT,Wild-type,0
+KZN_208,S,0,0.25,WT,Wild-type,0
+KZN_209,S,0,0.25,WT,Wild-type,0
+KZN_210,S,0,0.25,WT,Wild-type,0
+KZN_211,S,0,0.25,WT,Wild-type,0
+KZN_212,S,0,0.25,WT,Wild-type,0
+KZN_213,S,0,0.25,WT,Wild-type,0
+KZN_214,S,0,0.25,WT,Wild-type,0
+KZN_215,S,0,0.25,WT,Wild-type,0
+KZN_216,S,0,0.25,WT,Wild-type,0
+KZN_217,S,0,0.25,WT,Wild-type,0
+KZN_218,S,0,0.25,WT,Wild-type,0
+KZN_219,S,0,0.25,WT,Wild-type,0
+KZN_220,S,0,0.25,WT,Wild-type,0
+KZN_221,S,0,0.25,WT,Wild-type,0
+KZN_222,S,0,0.25,WT,Wild-type,0
+KZN_223,S,0,0.25,WT,Wild-type,0
+KZN_224,S,0,0.25,WT,Wild-type,0
+KZN_225,S,0,0.25,WT,Wild-type,0
+KZN_226,S,0,0.25,WT,Wild-type,0
+KZN_227,S,0,0.25,WT,Wild-type,0
+KZN_228,S,0,0.25,WT,Wild-type,0
+KZN_229,S,0,0.25,WT,Wild-type,0
+KZN_230,S,0,0.25,WT,Wild-type,0
+KZN_231,S,0,0.25,WT,Wild-type,0
+KZN_232,S,0,0.25,WT,Wild-type,0
+KZN_233,S,0,0.25,WT,Wild-type,0
+KZN_234,S,0,0.25,WT,Wild-type,0
+KZN_235,S,0,0.25,WT,Wild-type,0
+KZN_236,S,0,0.25,WT,Wild-type,0
+KZN_237,S,0,0.25,WT,Wild-type,0
+KZN_238,S,0,0.25,WT,Wild-type,0
+KZN_239,S,0,0.25,WT,Wild-type,0
+KZN_240,S,0,0.25,WT,Wild-type,0
+KZN_241,S,0,0.25,WT,Wild-type,0
+KZN_242,S,0,0.25,WT,Wild-type,0
+KZN_243,S,0,0.25,WT,Wild-type,0
+KZN_244,S,0,0.25,WT,Wild-type,0
+KZN_245,S,0,0.25,WT,Wild-type,0
+KZN_246,S,0,0.25,WT,Wild-type,0
+KZN_247,S,0,0.25,WT,Wild-type,0
+KZN_248,S,0,0.25,WT,Wild-type,0
+KZN_249,S,0,0.25,WT,Wild-type,0
+KZN_250,S,0,0.25,WT,Wild-type,0
+KZN_251,S,0,0.25,WT,Wild-type,0
+KZN_252,S,0,0.25,WT,Wild-type,0
+KZN_253,S,0,0.25,WT,Wild-type,0
+KZN_254,S,0,0.25,WT,Wild-type,0
+KZN_255,S,0,0.25,WT,Wild-type,0
+KZN_256,S,0,0.25,WT,Wild-type,0
+KZN_257,S,0,0.25,WT,Wild-type,0
+KZN_258,S,0,0.25,WT,Wild-type,0
+KZN_259,S,0,0.25,WT,Wild-type,0
+KZN_260,S,0,0.25,WT,Wild-type,0
+KZN_261,S,0,0.25,WT,Wild-type,0
+KZN_262,S,0,0.25,WT,Wild-type,0
+KZN_263,S,0,0.25,WT,Wild-type,0
+KZN_264,S,0,0.25,WT,Wild-type,0
+KZN_265,S,0,0.25,WT,Wild-type,0
+KZN_266,S,0,0.25,WT,Wild-type,0
+KZN_267,S,0,0.25,WT,Wild-type,0
+KZN_268,S,0,0.25,WT,Wild-type,0
+KZN_269,S,0,0.25,WT,Wild-type,0
+KZN_270,S,0,0.25,WT,Wild-type,0
+KZN_271,S,0,0.25,WT,Wild-type,0
+KZN_272,S,0,0.25,WT,Wild-type,0
+KZN_273,S,0,0.25,WT,Wild-type,0
+KZN_274,S,0,0.25,WT,Wild-type,0
+KZN_275,S,0,0.25,WT,Wild-type,0
+KZN_276,S,0,0.25,WT,Wild-type,0
+KZN_277,S,0,0.25,WT,Wild-type,0
+KZN_278,S,0,0.25,WT,Wild-type,0
+KZN_279,S,0,0.25,WT,Wild-type,0
+KZN_280,S,0,0.25,WT,Wild-type,0
+KZN_281,S,0,0.25,WT,Wild-type,0
+KZN_282,S,0,0.25,WT,Wild-type,0
+KZN_283,S,0,0.25,WT,Wild-type,0
+KZN_284,S,0,0.25,WT,Wild-type,0
+KZN_285,S,0,0.25,WT,Wild-type,0
+KZN_286,S,0,0.25,WT,Wild-type,0
+KZN_287,S,0,0.25,WT,Wild-type,0
+KZN_288,S,0,0.25,WT,Wild-type,0
+KZN_289,S,0,0.25,WT,Wild-type,0
+KZN_290,S,0,0.25,WT,Wild-type,0
+KZN_291,S,0,0.25,WT,Wild-type,0
+KZN_292,S,0,0.25,WT,Wild-type,0
+KZN_293,S,0,0.25,WT,Wild-type,0
+KZN_294,S,0,0.25,WT,Wild-type,0
+KZN_295,S,0,0.25,WT,Wild-type,0
+KZN_296,S,0,0.25,WT,Wild-type,0
+KZN_297,S,0,0.25,WT,Wild-type,0
+KZN_298,S,0,0.25,WT,Wild-type,0
+KZN_299,S,0,0.25,WT,Wild-type,0
+KZN_300,S,0,0.25,WT,Wild-type,0
+KZN_301,S,0,0.25,WT,Wild-type,0
+KZN_302,S,0,0.25,WT,Wild-type,0
+KZN_303,S,0,0.25,WT,Wild-type,0
+KZN_304,S,0,0.25,WT,Wild-type,0
+KZN_305,S,0,0.25,WT,Wild-type,0
+KZN_306,S,0,0.25,WT,Wild-type,0
+KZN_307,S,0,0.25,WT,Wild-type,0
+KZN_308,S,0,0.25,WT,Wild-type,0
+KZN_309,S,0,0.25,WT,Wild-type,0
+KZN_310,S,0,0.25,WT,Wild-type,0
+KZN_311,S,0,0.25,WT,Wild-type,0
+KZN_312,S,0,0.25,WT,Wild-type,0
+KZN_313,S,0,0.25,WT,Wild-type,0
+KZN_314,S,0,0.25,WT,Wild-type,0
+KZN_315,S,0,0.25,WT,Wild-type,0
+KZN_316,S,0,0.25,WT,Wild-type,0
+KZN_317,S,0,0.25,WT,Wild-type,0
+KZN_318,S,0,0.25,WT,Wild-type,0
+KZN_319,S,0,0.25,WT,Wild-type,0
+KZN_320,S,0,0.25,WT,Wild-type,0
+KZN_321,S,0,0.25,WT,Wild-type,0
+KZN_322,S,0,0.25,WT,Wild-type,0
+KZN_323,S,0,0.25,WT,Wild-type,0
+KZN_324,S,0,0.25,WT,Wild-type,0
+KZN_325,S,0,0.25,WT,Wild-type,0
+KZN_326,S,0,0.25,WT,Wild-type,0
+KZN_327,S,0,0.25,WT,Wild-type,0
+KZN_328,S,0,0.25,WT,Wild-type,0
+KZN_329,S,0,0.25,WT,Wild-type,0
+KZN_330,S,0,0.25,WT,Wild-type,0
+KZN_331,S,0,0.25,WT,Wild-type,0
+KZN_332,S,0,0.25,WT,Wild-type,0
+KZN_333,S,0,0.25,WT,Wild-type,0
+KZN_334,S,0,0.25,WT,Wild-type,0
+KZN_335,S,0,0.25,WT,Wild-type,0
+KZN_336,S,0,0.25,WT,Wild-type,0
+KZN_337,S,0,0.25,WT,Wild-type,0
+KZN_338,S,0,0.25,WT,Wild-type,0
+KZN_339,S,0,0.25,WT,Wild-type,0
+KZN_340,S,0,0.25,WT,Wild-type,0
+KZN_341,S,0,0.25,WT,Wild-type,0
+KZN_342,S,0,0.25,WT,Wild-type,0
+KZN_343,S,0,0.25,WT,Wild-type,0
+KZN_344,S,0,0.25,WT,Wild-type,0
+KZN_345,S,0,0.25,WT,Wild-type,0
+KZN_346,S,0,0.25,WT,Wild-type,0
+KZN_347,S,0,0.25,WT,Wild-type,0
+KZN_348,S,0,0.25,WT,Wild-type,0
+KZN_349,S,0,0.25,WT,Wild-type,0
+KZN_350,S,0,0.25,WT,Wild-type,0
+KZN_351,S,0,0.25,WT,Wild-type,0
+KZN_352,S,0,0.25,WT,Wild-type,0
+KZN_353,S,0,0.25,WT,Wild-type,0
+KZN_354,S,0,0.25,WT,Wild-type,0
+KZN_355,S,0,0.25,WT,Wild-type,0
+KZN_356,S,0,0.25,WT,Wild-type,0
+KZN_357,S,0,0.25,WT,Wild-type,0
+KZN_358,S,0,0.25,WT,Wild-type,0
+KZN_359,S,0,0.25,WT,Wild-type,0
+KZN_360,S,0,0.25,WT,Wild-type,0
+KZN_361,S,0,0.25,WT,Wild-type,0
+KZN_362,S,0,0.25,WT,Wild-type,0
+KZN_363,S,0,0.25,WT,Wild-type,0
+KZN_364,S,0,0.25,WT,Wild-type,0
+KZN_365,S,0,0.25,WT,Wild-type,0
+KZN_366,S,0,0.25,WT,Wild-type,0
+KZN_367,S,0,0.25,WT,Wild-type,0
+KZN_368,S,0,0.25,WT,Wild-type,0
+KZN_369,S,0,0.25,WT,Wild-type,0
+KZN_370,S,0,0.25,WT,Wild-type,0
+KZN_371,S,0,0.25,WT,Wild-type,0
+KZN_372,S,0,0.25,WT,Wild-type,0
+KZN_373,S,0,0.25,WT,Wild-type,0
+KZN_374,S,0,0.25,WT,Wild-type,0
+KZN_375,S,0,0.25,WT,Wild-type,0
+KZN_376,S,0,0.25,WT,Wild-type,0
+KZN_377,S,0,0.25,WT,Wild-type,0
+KZN_378,S,0,0.25,WT,Wild-type,0
+KZN_379,S,0,0.25,WT,Wild-type,0
+KZN_380,S,0,0.25,WT,Wild-type,0
+KZN_381,S,0,0.25,WT,Wild-type,0
+KZN_382,S,0,0.25,WT,Wild-type,0
+KZN_383,S,0,0.25,WT,Wild-type,0
+KZN_384,S,0,0.25,WT,Wild-type,0
+KZN_385,S,0,0.25,WT,Wild-type,0
+KZN_386,S,0,0.25,WT,Wild-type,0
+KZN_387,S,0,0.25,WT,Wild-type,0
+KZN_388,S,0,0.25,WT,Wild-type,0
+KZN_389,S,0,0.25,WT,Wild-type,0
+KZN_390,S,0,0.25,WT,Wild-type,0
+KZN_391,S,0,0.25,WT,Wild-type,0
+KZN_392,S,0,0.25,WT,Wild-type,0
+KZN_393,S,0,0.25,WT,Wild-type,0
+KZN_394,S,0,0.25,WT,Wild-type,0
+KZN_395,S,0,0.25,WT,Wild-type,0
+KZN_396,S,0,0.25,WT,Wild-type,0
+KZN_397,S,0,0.25,WT,Wild-type,0
+KZN_398,S,0,0.25,WT,Wild-type,0
+KZN_399,S,0,0.25,WT,Wild-type,0
+KZN_400,S,0,0.25,WT,Wild-type,0
+KZN_401,S,0,0.25,WT,Wild-type,0
+KZN_402,S,0,0.25,WT,Wild-type,0
+KZN_403,S,0,0.25,WT,Wild-type,0
+KZN_404,S,0,0.25,WT,Wild-type,0
+KZN_405,S,0,0.25,WT,Wild-type,0
+KZN_406,S,0,0.25,WT,Wild-type,0
+KZN_407,S,0,0.25,WT,Wild-type,0
+KZN_408,S,0,0.25,WT,Wild-type,0
+KZN_409,S,0,0.25,WT,Wild-type,0
+KZN_410,S,0,0.25,WT,Wild-type,0
+KZN_411,S,0,0.25,WT,Wild-type,0
+KZN_412,S,0,0.25,WT,Wild-type,0
+KZN_413,S,0,0.25,WT,Wild-type,0
+KZN_414,S,0,0.25,WT,Wild-type,0
+KZN_415,S,0,0.25,WT,Wild-type,0
+KZN_416,S,0,0.25,WT,Wild-type,0
+KZN_417,S,0,0.25,WT,Wild-type,0
+KZN_418,S,0,0.25,WT,Wild-type,0
+KZN_419,S,0,0.25,WT,Wild-type,0
+KZN_420,S,0,0.25,WT,Wild-type,0
+KZN_421,S,0,0.25,WT,Wild-type,0
+KZN_422,S,0,0.25,WT,Wild-type,0
+KZN_423,S,0,0.25,WT,Wild-type,0
+KZN_424,S,0,0.25,WT,Wild-type,0
+KZN_425,S,0,0.25,WT,Wild-type,0
+KZN_426,S,0,0.25,WT,Wild-type,0
+KZN_427,S,0,0.25,WT,Wild-type,0
+KZN_428,S,0,0.25,WT,Wild-type,0

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "AMR-Hunter: Integrating Foundation Models and Epistasis for Quantitative Bedaquiline Resistance Prediction in Mycobacterium tuberculosis"
+message: "If you use AMR-Hunter or BDQ-SatDB in your research, please cite this repository and associated manuscript."
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Lulu
+    affiliation: Shenzhen Center for Chronic Disease Control
+  - family-names: Wang
+    given-names: Feng
+    affiliation: Shenzhen Center for Chronic Disease Control
+repository-code: https://github.com/AMR-Hunter/amr-hunter
+license: MIT

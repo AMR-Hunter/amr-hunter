@@ -1,0 +1,15 @@
+track,gene_a,gene_b,interaction_type,direction_on_mic,evidence_source,in_10gene_panel,feature_a,feature_b
+Track_A_CRISPRi_Essential,atpE,pks13,SYNERGY_SENSITIZATION,-1,Chapman_McNeil_bioRxiv_2026 (10.64898/2026.10.14.759252),False,atpE_aff_shift,pks13_rare_disruption
+Track_A_CRISPRi_Essential,atpE,ndh,SYNERGY_SENSITIZATION,-1,Ho_Hartkoorn_AAC_2026; Rock_Lab_Nature_2026,False,atpE_aff_shift,ndh_rare_disruption
+Track_A_CRISPRi_Essential,atpE,mtrB,SYNERGY_SENSITIZATION,-1,Li_et_al_NatMicrobiol_2022_CRISPRi; Rock_Lab_Nature_2026,True,atpE_rare_disruption,mtrB_rare_disruption
+Track_A_CRISPRi_Essential,mtrA,mtrB,SYNERGY_SENSITIZATION,-1,Li_et_al_NatMicrobiol_2022_CRISPRi (MtrAB two-component),True,mtrA_rare_disruption,mtrB_rare_disruption
+Track_B_Clinical_NonEssential,Rv0678,mmpL5,RESENSITIZATION,-1,"Vargas_AAC_2021; CRyPTIC_Deconfounded (beta=-2.33, q=1.2e-33)",True,Rv0678_rare_disruption,mmpL5_lof
+Track_B_Clinical_NonEssential,Rv0678,mmpL5,RESENSITIZATION,-1,"CRyPTIC_Deconfounded_Disruption (beta=-2.27, q=5.5e-32)",True,Rv0678_rare_disruption,mmpL5_rare_disruption
+Track_B_Clinical_NonEssential,Rv0678,mmpS5,RESENSITIZATION,-1,"Vargas_AAC_2021; CRyPTIC_Deconfounded (beta=-1.14, q=2.7e-5)",True,Rv0678_rare_disruption,mmpS5_rare_present
+Track_B_Clinical_NonEssential,mmpS5,mmpL5,RESENSITIZATION,-1,AMR-Hunter_v1.0_CO_LOF; CRyPTIC_Deconfounded,True,mmpS5_rare_disruption,mmpL5_rare_disruption
+Track_B_Clinical_NonEssential,Rv1979c,mtrB_Met517Leu,POTENTIATION,1,"CRyPTIC_Deconfounded (beta=+0.65, q=1.8e-8)",True,Rv1979c_rare_present,bg_mtrB_p_Met517Leu
+Track_B_Clinical_NonEssential,Rv0678,mtrB_Met517Leu,POTENTIATION,1,"CRyPTIC_Deconfounded (beta=+1.45, q=2.7e-5)",True,Rv0678_rare_disruption,bg_mtrB_p_Met517Leu
+Track_B_Clinical_NonEssential,Rv0678,mmpL5_Asp767Asn,BUFFERING,-1,"CRyPTIC_Deconfounded (beta=-1.13, q=1.1e-5)",True,Rv0678_rare_disruption,bg_mmpL5_p_Asp767Asn
+Track_B_Clinical_NonEssential,mmpL5,glpK,BUFFERING,-1,"CRyPTIC_Deconfounded (beta=-0.47, q=1.9e-5)",True,mmpL5_rare_present,glpK_rare_present
+Track_B_Clinical_NonEssential,pepQ,glpK,BUFFERING,-1,"CRyPTIC_Deconfounded (beta=-1.68, q=7.7e-4)",True,pepQ_rare_disruption,glpK_rare_disruption
+Track_B_Clinical_NonEssential,Rv1979c,glpK,POTENTIATION,1,"CRyPTIC_GeneCombo (OR=5.39, p=0.031)",True,Rv1979c_rare_present,glpK_rare_present

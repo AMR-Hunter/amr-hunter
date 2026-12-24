@@ -1,0 +1,100 @@
+ID,lineage,sublineage,bdq_mic,bdq_dst,cfz_mic,cfz_dst,bdq_cfz_mut,who_cat,y_R,log2_mic
+M101,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,NA,0,-5.058893689053568
+M117,lineage2,lineage2.2.1,0.25,R,2.0,R,mmpR D47fs,1) Assoc w R,1,-2.0
+M118,lineage2,lineage2.2.2,0.5,R,1.0,R,mmpR R50Q,3) Uncertain significance,1,-1.0
+M124,lineage2,lineage2.2.1,0.016,S,0.125,S,WT,NA,0,-5.965784284662087
+M132,lineage2,lineage2.2.1.1,0.03,S,0.125,S,WT,NA,0,-5.058893689053568
+M136,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,NA,0,-4.058893689053568
+M14,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,NA,0,-5.058893689053568
+M143,lineage2,lineage2.1,0.5,R,1.0,R,mmpR D47fs+pepQ T341A,1) Assoc w R+3) Uncertain significance,1,-1.0
+M151,lineage2,lineage2.2.1,0.25,R,0.5,S,WT,NA,1,-2.0
+M2,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+M22,lineage2,lineage2.2.1,0.03,S,0.06,S,Rv1979c V426I,3) Uncertain significance,0,-5.058893689053568
+M27,lineage2,lineage2.2.2,0.25,R,0.5,S,WT,NA,1,-2.0
+M28,lineage2,lineage2.2.1.1,0.06,S,0.06,S,WT,NA,0,-4.058893689053568
+M30,lineage2,lineage2.2.1.1,0.03,S,0.06,S,WT,NA,0,-5.058893689053568
+M42,lineage2,lineage2.2.2,0.5,R,1.0,R,mmpR E13fs,1) Assoc w R,1,-1.0
+M49,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+M5,lineage2,lineage2.2.1,1.0,R,2.0,R,mmpR D47fs+mmpR F93L,1) Assoc w R+3) Uncertain significance,1,0.0
+M58,lineage2,lineage2.2.2,0.5,R,2.0,R,mmpR D47fs+mmpL5 L709I,1) Assoc w R+3) Uncertain significance,1,-1.0
+M64,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,NA,0,-5.058893689053568
+M65,lineage2,lineage2.2.1,0.25,R,1.0,R,mmpR D165fs,1) Assoc w R,1,-2.0
+M68,lineage4,lineage4.4.2,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+M7,lineage2,lineage2.1,1.0,R,1.0,R,mmpR R94L,Not graded,1,0.0
+M75,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+M8,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,NA,0,-4.058893689053568
+M85,lineage2,lineage2.2.1.1,0.06,S,0.125,S,WT,NA,0,-4.058893689053568
+M86,lineage2,lineage2.2.1,2.0,R,2.0,R,mmpR I67fs+atpE A63L,1) Assoc w R+3) Uncertain significance,1,1.0
+M90,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,NA,0,-4.058893689053568
+M92,lineage1,lineage1.2.1.2,0.125,S,0.5,S,WT,NA,0,-3.0
+M99,lineage4,lineage4.4.2,0.06,S,0.5,S,WT,NA,0,-4.058893689053568
+P101,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR W42R,3) Uncertain significance,1,-1.0
+P103,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,NA,0,-3.0
+P110,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,NA,0,-3.0
+P116,lineage2,lineage2.2.1,0.03,S,0.06,S,WT,NA,0,-5.058893689053568
+P118,lineage2,lineage2.2.1,0.06,S,0.125,S,Rv1979c V426I,3) Uncertain significance,0,-4.058893689053568
+P125,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,NA,0,-4.058893689053568
+P136,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,NA,0,-4.058893689053568
+P14,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,NA,0,-3.0
+P143,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,NA,0,-3.0
+P146,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,NA,0,-3.0
+P158,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR S68G,3) Uncertain significance,1,-1.0
+P159,lineage2,lineage2.2.1,0.25,R,1.0,R,WT,NA,1,-2.0
+P187,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,NA,0,-3.0
+P19,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,NA,0,-5.058893689053568
+P192,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+P2,lineage2,lineage2.1,0.125,S,0.25,S,WT,NA,0,-3.0
+P200,lineage2,lineage2.2.1,0.06,S,0.5,S,mmpL5 T10M,Not graded,0,-4.058893689053568
+P211,lineage2,lineage2.2.1.1,0.06,S,0.5,S,WT,NA,0,-4.058893689053568
+P215,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,NA,0,-5.058893689053568
+P216,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,NA,0,-4.058893689053568
+P219,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,NA,0,-5.058893689053568
+P23,lineage2,lineage2.2.1,0.125,S,0.5,S,WT,NA,0,-3.0
+P25,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+P252,lineage4,lineage4.5,0.03,S,0.125,S,WT,NA,0,-5.058893689053568
+P254,lineage2,lineage2.2.1,0.03,S,1.0,R,mmpR A86V,3) Uncertain significance,0,-5.058893689053568
+P27,lineage2,lineage2.1,0.5,R,1.0,R,WT,NA,1,-1.0
+P281,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,NA,0,-5.058893689053568
+P284,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,NA,0,-5.058893689053568
+P32,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR A86V,3) Uncertain significance,1,-1.0
+P41,lineage2,lineage2.2.1,0.25,R,0.5,S,mmpR A86V,3) Uncertain significance,1,-2.0
+P42,lineage2,lineage2.2.1,0.03,S,0.5,S,WT,NA,0,-5.058893689053568
+P5,lineage4,lineage4.4.2,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+P51,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,NA,0,-4.058893689053568
+P53,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,NA,0,-4.058893689053568
+P54,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,NA,0,-5.058893689053568
+P64,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,NA,0,-3.0
+P66,lineage2,lineage2.2.1,1.0,R,1.0,R,mmpR A71D,Not graded,1,0.0
+P74,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,NA,0,-5.058893689053568
+P84,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,NA,0,-3.0
+R100,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,NA,0,-4.058893689053568
+R103,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+R104,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,NA,0,-3.0
+R105,lineage2,lineage2.2.1,0.25,R,0.5,S,Rv1979c L148P,Not graded,1,-2.0
+R11,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,NA,0,-3.0
+R12,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,NA,0,-4.058893689053568
+R125,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,NA,0,-3.0
+R14,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,NA,0,-4.058893689053568
+R140,lineage2,lineage2.2.1,0.008,S,0.125,S,WT,NA,0,-6.965784284662087
+R148,lineage2,lineage2.2.1,0.008,S,0.06,S,WT,NA,0,-6.965784284662087
+R154,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR Q51R+Rv1979c V426I,3) Uncertain significance,1,-1.0
+R155,lineage2,lineage2.2.1,0.25,R,0.5,S,mmpL5 E723D,3) Uncertain significance,1,-2.0
+R156,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,NA,0,-4.058893689053568
+R159,lineage2,lineage2.2.1,0.008,S,0.125,S,WT,NA,0,-6.965784284662087
+R160,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR E49fs+mmpR N71fs,1) Assoc w R,1,-1.0
+R162,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+R166,lineage4,lineage4.4.2,0.125,S,0.5,S,WT,NA,0,-3.0
+R169,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,NA,0,-4.058893689053568
+R171,lineage4,lineage4.5,0.125,S,0.5,S,WT,NA,0,-3.0
+R175,lineage2,lineage2.2.1.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+R18,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,NA,0,-4.058893689053568
+R22,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,NA,0,-3.0
+R28,lineage4,lineage4,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+R36,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,NA,0,-3.0
+R4,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+R43,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,NA,0,-3.0
+R49,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,NA,0,-4.058893689053568
+R79,lineage4,lineage4.5,0.125,S,0.5,S,WT,NA,0,-3.0
+R83,lineage4,lineage4.4.2,0.125,S,0.25,S,WT,NA,0,-3.0
+R85,lineage2,lineage2.2.1,0.25,R,1.0,R,WT,NA,1,-2.0
+R93,lineage2,lineage2.2.2,0.5,R,1.0,R,mmpL5 L709I,3) Uncertain significance,1,-1.0
