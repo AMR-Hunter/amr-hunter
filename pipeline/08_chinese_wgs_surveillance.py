@@ -1,5 +1,6 @@
-"""Merged Step 6: Re-run Local Chinese Clinical WGS Stress Test (n = 1,183) using the EXACT
-Locked CRyPTIC Site-Deconfounded Zero-Leakage Model & Quantile Thresholds (Zero Manual Rules!).
+"""Merged Step 6: Re-run Shenzhen Routine Clinical WGS Surveillance (n = 1,170 clean isolates)
+using the EXACT Unified 17-Feature CRyPTIC Site-Deconfounded RidgeCV Main Model & Full-17
+Training-Negative Quantile Thresholds (Zero Manual Rules, Zero Separate 6-Feature Model).
 """
 from __future__ import annotations
 
@@ -9,12 +10,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import RidgeCV
-from sklearn.preprocessing import StandardScaler
 
-ROOT = Path(__file__).resolve().parents[1]
-INT_DIR = ROOT / "data" / "internal_restricted"
-RES_DIR = ROOT / "results" / "tables"
-DB_PATH = ROOT / "data" / "public" / "amr_hunter_db_final.db"
+ROOT = Path(__file__).resolve().parents[2]
+INT_DIR = ROOT / "2_输入数据" / "2.4_本地临床WGS_隐私受控"
+RES_DIR = ROOT / "3_分析结果与论文图表" / "3.2_最终数据表"
+DB_PATH = ROOT / "2_输入数据" / "2.1_CRyPTIC与饱和突变库" / "amr_hunter_db_final.db"
 CRYP_PATH = RES_DIR / "cryptic_gene_burden_matrix.csv"
 
 MIC_MIN_LOG2 = float(np.log2(0.008))
@@ -111,13 +111,23 @@ def main() -> None:
     df = df_all[df_all["symbol"].isin(BDQ_10_LOCI.keys())].copy()
     df["gene"] = df["symbol"].map(BDQ_10_LOCI)
 
-    # Cohort AF (<5% = rare)
+    # Cohort AF (<5% = rare) and explicit CRyPTIC lineage-background separation
     sc = df.groupby(["symbol", "pos", "ref", "alt"])["anon_id"].nunique().reset_index(name="n_carriers")
     sc["af"] = sc["n_carriers"] / n_iso
     df = df.merge(sc, on=["symbol", "pos", "ref", "alt"], how="left")
-    df["is_rare"] = (df["af"] < 0.05).astype(int)
     df["is_lof"] = df["var_type"].astype(str).str.lower().str.contains("frame|stop|nonsense|start_lost|deletion|insertion").astype(int)
     df["aa1"] = [parse_peptide_to_aa1(c, p) for c, p in zip(df["loc_gene"], df["peptide"])]
+    bg_set = {
+        ("mmpL5", "I948V"),
+        ("mmpL5", "T794I"),
+        ("mmpL5", "D767N"),
+        ("mtrB", "M517L"),
+        ("mtrB", "P18S"),
+        ("glpK", "V460A"),
+        ("Rv1979c", "D286G"),
+    }
+    df["is_bg"] = [1 if (g, a) in bg_set else 0 for g, a in zip(df["gene"], df["aa1"])]
+    df["is_rare"] = ((df["af"] < 0.05) & (df["is_bg"] == 0)).astype(int)
 
     # Load deduplicated BDQ-SatDB scores
     conn = sqlite3.connect(DB_PATH)
@@ -160,46 +170,77 @@ def main() -> None:
         dis_vals.append(float(np.clip(max(evo_d, b_d, aff_s), 0.0, 1.0)))
     df["disruption"] = dis_vals
 
-    # Aggregate per isolate for the 6-feature locked portable model (identical to Shenzhen!)
+    # Aggregate per isolate for the EXACT unified 17-feature main model (identical to Step 04!)
     iso = qc[["anon_id", "lineage"]].copy()
-    for g in ["Rv0678", "atpE", "pepQ", "mmpL5", "Rv1979c"]:
+    for g in ["Rv0678", "atpE", "pepQ", "mmpL5", "mmpS5", "Rv1979c", "glpK"]:
         sub = df[(df["gene"] == g) & (df["is_rare"] == 1)]
         dmax = sub.groupby("anon_id")["disruption"].max()
         pres = sub.groupby("anon_id").size().gt(0).astype(float)
         if g == "atpE":
             iso["atpE_aff_or_dis"] = iso["anon_id"].map(dmax).fillna(0.0)
-        elif g == "Rv1979c":
-            iso["Rv1979c_rare_present"] = iso["anon_id"].map(pres).fillna(0.0)
+        elif g in ("Rv1979c", "glpK"):
+            iso[f"{g}_rare_present"] = iso["anon_id"].map(pres).fillna(0.0)
         else:
             iso[f"{g}_rare_disruption"] = iso["anon_id"].map(dmax).fillna(0.0)
-    iso["epi_Rv0678_x_mmpL5"] = iso["Rv0678_rare_disruption"] * iso["mmpL5_rare_disruption"]
+            if g == "mmpL5":
+                iso["mmpL5_rare_present"] = iso["anon_id"].map(pres).fillna(0.0)
+    iso["Rv0678_reg"] = 0.0  # de-identified functional variant table is CDS-only
+    for col, g, aa in [
+        ("bg_mmpL5_Thr794Ile", "mmpL5", "T794I"),
+        ("bg_mmpL5_Asp767Asn", "mmpL5", "D767N"),
+        ("bg_mtrB_Met517Leu", "mtrB", "M517L"),
+        ("bg_mtrB_Pro18Ser", "mtrB", "P18S"),
+        ("bg_glpK_Val460Ala", "glpK", "V460A"),
+    ]:
+        s_ids = set(df[(df["gene"] == g) & (df["aa1"] == aa)]["anon_id"])
+        iso[col] = iso["anon_id"].isin(s_ids).astype(float)
 
-    # Fit EXACT locked CRyPTIC site-deconfounded portable model
-    cryp = pd.read_csv(CRYP_PATH, low_memory=False)
+    eff_loc = np.maximum(iso["mmpL5_rare_disruption"].astype(float), iso["mmpS5_rare_disruption"].astype(float))
+    iso["epi_Rv0678_x_efflux_collapse"] = iso["Rv0678_rare_disruption"].astype(float) * eff_loc
+    iso["epi_Rv1979c_x_mtrB517"] = iso["Rv1979c_rare_present"].astype(float) * iso["bg_mtrB_Met517Leu"].astype(float)
+    iso["epi_mmpL5_x_glpK"] = iso["mmpL5_rare_present"].astype(float) * iso["glpK_rare_present"].astype(float)
+    iso["epi_Rv1979c_x_glpK"] = iso["Rv1979c_rare_present"].astype(float) * iso["glpK_rare_present"].astype(float)
+
     feat_cols = [
-        "Rv0678_rare_disruption", "atpE_aff_or_dis", "pepQ_rare_disruption",
-        "mmpL5_rare_disruption", "Rv1979c_rare_present", "epi_Rv0678_x_mmpL5",
+        "Rv0678_rare_disruption", "Rv0678_reg", "atpE_aff_or_dis", "pepQ_rare_disruption",
+        "mmpL5_rare_disruption", "mmpS5_rare_disruption", "Rv1979c_rare_present", "glpK_rare_present",
+        "bg_mmpL5_Thr794Ile", "bg_mmpL5_Asp767Asn", "bg_mtrB_Met517Leu", "bg_mtrB_Pro18Ser", "bg_glpK_Val460Ala",
+        "epi_Rv0678_x_efflux_collapse", "epi_Rv1979c_x_mtrB517", "epi_mmpL5_x_glpK", "epi_Rv1979c_x_glpK",
     ]
+
+    # Fit EXACT unified 17-feature CRyPTIC site-deconfounded RidgeCV main model
+    cryp = pd.read_csv(CRYP_PATH, low_memory=False)
+    eff_cryp = np.maximum(cryp["mmpL5_rare_disruption"].astype(float), cryp["mmpS5_rare_disruption"].astype(float))
     X_tr = pd.DataFrame({
         "Rv0678_rare_disruption": cryp["Rv0678_rare_disruption"].astype(float),
+        "Rv0678_reg": cryp["Rv0678_reg"].astype(float),
         "atpE_aff_or_dis": np.maximum(cryp["atpE_aff_shift"].astype(float), cryp["atpE_rare_disruption"].astype(float)),
         "pepQ_rare_disruption": cryp["pepQ_rare_disruption"].astype(float),
         "mmpL5_rare_disruption": cryp["mmpL5_rare_disruption"].astype(float),
+        "mmpS5_rare_disruption": cryp["mmpS5_rare_disruption"].astype(float),
         "Rv1979c_rare_present": cryp["Rv1979c_rare_present"].astype(float),
-        "epi_Rv0678_x_mmpL5": cryp["Rv0678_rare_disruption"].astype(float) * cryp["mmpL5_rare_disruption"].astype(float),
+        "glpK_rare_present": cryp["glpK_rare_present"].astype(float),
+        "bg_mmpL5_Thr794Ile": cryp["bg_mmpL5_p_Thr794Ile"].astype(float),
+        "bg_mmpL5_Asp767Asn": cryp["bg_mmpL5_p_Asp767Asn"].astype(float),
+        "bg_mtrB_Met517Leu": cryp["bg_mtrB_p_Met517Leu"].astype(float),
+        "bg_mtrB_Pro18Ser": cryp["bg_mtrB_p_Pro18Ser"].astype(float),
+        "bg_glpK_Val460Ala": cryp["bg_glpK_p_Val460Ala"].astype(float),
+        "epi_Rv0678_x_efflux_collapse": cryp["Rv0678_rare_disruption"].astype(float) * eff_cryp,
+        "epi_Rv1979c_x_mtrB517": cryp["Rv1979c_rare_present"].astype(float) * cryp["bg_mtrB_p_Met517Leu"].astype(float),
+        "epi_mmpL5_x_glpK": cryp["mmpL5_rare_present"].astype(float) * cryp["glpK_rare_present"].astype(float),
+        "epi_Rv1979c_x_glpK": cryp["Rv1979c_rare_present"].astype(float) * cryp["glpK_rare_present"].astype(float),
     })
     y_tr = cryp["log2_mic"].astype(float).values
     y_tr_r = cryp["y_R"].astype(int).values
     grand_mean = float(y_tr.mean())
     site_means = pd.Series(y_tr).groupby(cryp["site_id"].astype(str).values).transform("mean").values
-    scaler = StandardScaler()
-    reg = RidgeCV(alphas=np.logspace(1, 4, 13)).fit(scaler.fit_transform(X_tr[feat_cols].values), y_tr - site_means)
-    tr_pred = np.clip(grand_mean + reg.predict(scaler.transform(X_tr[feat_cols].values)), MIC_MIN_LOG2, MIC_MAX_LOG2)
+    reg = RidgeCV(alphas=np.logspace(0, 3, 13)).fit(X_tr[feat_cols].values, y_tr - site_means)
+    tr_pred = np.clip(grand_mean + reg.predict(X_tr[feat_cols].values), MIC_MIN_LOG2, MIC_MAX_LOG2)
     neg_tr = tr_pred[y_tr_r == 0]
     thr_red = float(np.quantile(neg_tr, 0.990))
     thr_yel = float(np.quantile(neg_tr, 0.960))
 
-    loc_pred = np.clip(grand_mean + reg.predict(scaler.transform(iso[feat_cols].values)), MIC_MIN_LOG2, MIC_MAX_LOG2)
+    loc_pred = np.clip(grand_mean + reg.predict(iso[feat_cols].values), MIC_MIN_LOG2, MIC_MAX_LOG2)
     iso["pred_log2_mic"] = loc_pred
     iso["traffic_light"] = np.where(
         loc_pred >= thr_red - 1e-9, "RED_Confirmed_R",
@@ -208,7 +249,8 @@ def main() -> None:
     iso.to_csv(RES_DIR / "merged_local_wgs_locked_traffic_light.csv", index=False)
 
     vc_tl = iso["traffic_light"].value_counts()
-    print(f"=== LOCKED ZERO-LEAKAGE LOCAL CHINESE WGS STRESS TEST (n={len(iso)}) ===")
+    print(f"Full-17 CRyPTIC thresholds: alpha={reg.alpha_:.4f}, thr_RED(q99)={thr_red:.4f}, thr_YEL(q96)={thr_yel:.4f}")
+    print(f"=== UNIFIED FULL 17-FEATURE SHENZHEN ROUTINE WGS SURVEILLANCE (n={len(iso)}) ===")
     for k in ["GREEN_Susceptible", "YELLOW_GrayZone_Alert", "RED_Confirmed_R"]:
         v = int(vc_tl.get(k, 0))
         print(f"  {k:24s}: {v:4d} ({100.0 * v / len(iso):.2f}%)")

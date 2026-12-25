@@ -1,100 +1,100 @@
 ID,lineage,sublineage,bdq_mic,bdq_dst,cfz_mic,cfz_dst,bdq_cfz_mut,who_cat,y_R,log2_mic,Rv0678_rare_disruption,atpE_aff_or_dis,pepQ_rare_disruption,mmpL5_rare_disruption,Rv1979c_rare_present,who_v3_R,who_v2_R,pred_log2_mic,pred_RED,pred_RY,traffic_light
-M101,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M117,lineage2,lineage2.2.1,0.25,R,2.0,R,mmpR D47fs,1) Assoc w R,1,-2.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.6769602227522022,1,1,RED_Confirmed_R
-M118,lineage2,lineage2.2.2,0.5,R,1.0,R,mmpR R50Q,3) Uncertain significance,1,-1.0,0.08662923177083333,0.0,0.0,0.0,0.0,0,0,-4.663752919184314,0,1,YELLOW_GrayZone_Alert
-M124,lineage2,lineage2.2.1,0.016,S,0.125,S,WT,,0,-5.965784284662087,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M132,lineage2,lineage2.2.1.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M136,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M14,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M143,lineage2,lineage2.1,0.5,R,1.0,R,mmpR D47fs+pepQ T341A,1) Assoc w R+3) Uncertain significance,1,-1.0,1.0,0.0,0.5510091145833333,0.0,0.0,1,1,-2.195304043993258,1,1,RED_Confirmed_R
-M151,lineage2,lineage2.2.1,0.25,R,0.5,S,WT,,1,-2.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M2,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M22,lineage2,lineage2.2.1,0.03,S,0.06,S,Rv1979c V426I,3) Uncertain significance,0,-5.058893689053568,0.0,0.0,0.0,0.0,1.0,0,0,-4.820848885675103,0,0,GREEN_Susceptible
-M27,lineage2,lineage2.2.2,0.25,R,0.5,S,WT,,1,-2.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M28,lineage2,lineage2.2.1.1,0.06,S,0.06,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M30,lineage2,lineage2.2.1.1,0.03,S,0.06,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M42,lineage2,lineage2.2.2,0.5,R,1.0,R,mmpR E13fs,1) Assoc w R,1,-1.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.6769602227522022,1,1,RED_Confirmed_R
-M49,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M5,lineage2,lineage2.2.1,1.0,R,2.0,R,mmpR D47fs+mmpR F93L,1) Assoc w R+3) Uncertain significance,1,0.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.6769602227522022,1,1,RED_Confirmed_R
-M58,lineage2,lineage2.2.2,0.5,R,2.0,R,mmpR D47fs+mmpL5 L709I,1) Assoc w R+3) Uncertain significance,1,-1.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.6769602227522022,1,1,RED_Confirmed_R
-M64,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M65,lineage2,lineage2.2.1,0.25,R,1.0,R,mmpR D165fs,1) Assoc w R,1,-2.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.6769602227522022,1,1,RED_Confirmed_R
-M68,lineage4,lineage4.4.2,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M7,lineage2,lineage2.1,1.0,R,1.0,R,mmpR R94L,Not graded,1,0.0,0.44646809895833334,0.0,0.0,0.0,0.0,0,0,-3.88102014724919,1,1,RED_Confirmed_R
-M75,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M8,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M85,lineage2,lineage2.2.1.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M86,lineage2,lineage2.2.1,2.0,R,2.0,R,mmpR I67fs+atpE A63L,1) Assoc w R+3) Uncertain significance,1,1.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.6769602227522022,1,1,RED_Confirmed_R
-M90,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M92,lineage1,lineage1.2.1.2,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-M99,lineage4,lineage4.4.2,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P101,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR W42R,3) Uncertain significance,1,-1.0,1.0,0.0,0.0,0.0,0.0,0,0,-2.6769602227522022,1,1,RED_Confirmed_R
-P103,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P110,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P116,lineage2,lineage2.2.1,0.03,S,0.06,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P118,lineage2,lineage2.2.1,0.06,S,0.125,S,Rv1979c V426I,3) Uncertain significance,0,-4.058893689053568,0.0,0.0,0.0,0.0,1.0,0,0,-4.820848885675103,0,0,GREEN_Susceptible
-P125,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P136,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P14,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P143,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P146,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P158,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR S68G,3) Uncertain significance,1,-1.0,0.80091552734375,0.0,0.0,0.0,0.0,0,0,-3.11001500182439,1,1,RED_Confirmed_R
-P159,lineage2,lineage2.2.1,0.25,R,1.0,R,WT,,1,-2.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P187,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P19,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P192,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P2,lineage2,lineage2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P200,lineage2,lineage2.2.1,0.06,S,0.5,S,mmpL5 T10M,Not graded,0,-4.058893689053568,0.0,0.0,0.0,0.3663736979166667,0.0,0,0,-5.205233277241932,0,0,GREEN_Susceptible
-P211,lineage2,lineage2.2.1.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P215,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P216,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P219,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P23,lineage2,lineage2.2.1,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P25,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P252,lineage4,lineage4.5,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P254,lineage2,lineage2.2.1,0.03,S,1.0,R,mmpR A86V,3) Uncertain significance,0,-5.058893689053568,0.22169596354166668,0.0,0.0,0.0,0.0,0,0,-4.369951534743777,0,1,YELLOW_GrayZone_Alert
-P27,lineage2,lineage2.1,0.5,R,1.0,R,WT,,1,-1.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P281,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P284,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P32,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR A86V,3) Uncertain significance,1,-1.0,0.22169596354166668,0.0,0.0,0.0,0.0,0,0,-4.369951534743777,0,1,YELLOW_GrayZone_Alert
-P41,lineage2,lineage2.2.1,0.25,R,0.5,S,mmpR A86V,3) Uncertain significance,1,-2.0,0.22169596354166668,0.0,0.0,0.0,0.0,0,0,-4.369951534743777,0,1,YELLOW_GrayZone_Alert
-P42,lineage2,lineage2.2.1,0.03,S,0.5,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P5,lineage4,lineage4.4.2,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P51,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P53,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P54,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P64,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P66,lineage2,lineage2.2.1,1.0,R,1.0,R,mmpR A71D,Not graded,1,0.0,1.0,0.0,0.0,0.0,0.0,0,0,-2.6769602227522022,1,1,RED_Confirmed_R
-P74,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-P84,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R100,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R103,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R104,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R105,lineage2,lineage2.2.1,0.25,R,0.5,S,Rv1979c L148P,Not graded,1,-2.0,0.0,0.0,0.0,0.0,1.0,0,0,-4.820848885675103,0,0,GREEN_Susceptible
-R11,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R12,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R125,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R14,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R140,lineage2,lineage2.2.1,0.008,S,0.125,S,WT,,0,-6.965784284662087,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R148,lineage2,lineage2.2.1,0.008,S,0.06,S,WT,,0,-6.965784284662087,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R154,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR Q51R+Rv1979c V426I,3) Uncertain significance,1,-1.0,1.0,0.0,0.0,0.0,1.0,1,0,-2.6456175715789834,1,1,RED_Confirmed_R
-R155,lineage2,lineage2.2.1,0.25,R,0.5,S,mmpL5 E723D,3) Uncertain significance,1,-2.0,0.0,0.0,0.0,0.17713216145833333,0.0,0,0,-5.022878043321163,0,0,GREEN_Susceptible
-R156,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R159,lineage2,lineage2.2.1,0.008,S,0.125,S,WT,,0,-6.965784284662087,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R160,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR E49fs+mmpR N71fs,1) Assoc w R,1,-1.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.6769602227522022,1,1,RED_Confirmed_R
-R162,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R166,lineage4,lineage4.4.2,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R169,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R171,lineage4,lineage4.5,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R175,lineage2,lineage2.2.1.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R18,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R22,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R28,lineage4,lineage4,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R36,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R4,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R43,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R49,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R79,lineage4,lineage4.5,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R83,lineage4,lineage4.4.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R85,lineage2,lineage2.2.1,0.25,R,1.0,R,WT,,1,-2.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
-R93,lineage2,lineage2.2.2,0.5,R,1.0,R,mmpL5 L709I,3) Uncertain significance,1,-1.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.852191536848322,0,0,GREEN_Susceptible
+M101,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M117,lineage2,lineage2.2.1,0.25,R,2.0,R,mmpR D47fs,1) Assoc w R,1,-2.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.8769661361105303,1,1,RED_Confirmed_R
+M118,lineage2,lineage2.2.2,0.5,R,1.0,R,mmpR R50Q,3) Uncertain significance,1,-1.0,0.08662923177083333,0.0,0.0,0.0,0.0,0,0,-4.6930167412034365,0,1,YELLOW_GrayZone_Alert
+M124,lineage2,lineage2.2.1,0.016,S,0.125,S,WT,,0,-5.965784284662087,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M132,lineage2,lineage2.2.1.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M136,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M14,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M143,lineage2,lineage2.1,0.5,R,1.0,R,mmpR D47fs+pepQ T341A,1) Assoc w R+3) Uncertain significance,1,-1.0,1.0,0.0,0.5510091145833333,0.0,0.0,1,1,-2.4290121754998326,1,1,RED_Confirmed_R
+M151,lineage2,lineage2.2.1,0.25,R,0.5,S,WT,,1,-2.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M2,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M22,lineage2,lineage2.2.1,0.03,S,0.06,S,Rv1979c V426I,3) Uncertain significance,0,-5.058893689053568,0.0,0.0,0.0,0.0,1.0,0,0,-4.916805529965987,0,0,GREEN_Susceptible
+M27,lineage2,lineage2.2.2,0.25,R,0.5,S,WT,,1,-2.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M28,lineage2,lineage2.2.1.1,0.06,S,0.06,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M30,lineage2,lineage2.2.1.1,0.03,S,0.06,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M42,lineage2,lineage2.2.2,0.5,R,1.0,R,mmpR E13fs,1) Assoc w R,1,-1.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.8769661361105303,1,1,RED_Confirmed_R
+M49,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M5,lineage2,lineage2.2.1,1.0,R,2.0,R,mmpR D47fs+mmpR F93L,1) Assoc w R+3) Uncertain significance,1,0.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.8769661361105303,1,1,RED_Confirmed_R
+M58,lineage2,lineage2.2.2,0.5,R,2.0,R,mmpR D47fs+mmpL5 L709I,1) Assoc w R+3) Uncertain significance,1,-1.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.8769661361105303,1,1,RED_Confirmed_R
+M64,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M65,lineage2,lineage2.2.1,0.25,R,1.0,R,mmpR D165fs,1) Assoc w R,1,-2.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.8769661361105303,1,1,RED_Confirmed_R
+M68,lineage4,lineage4.4.2,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M7,lineage2,lineage2.1,1.0,R,1.0,R,mmpR R94L,Not graded,1,0.0,0.44646809895833334,0.0,0.0,0.0,0.0,0,0,-3.977550891821399,1,1,RED_Confirmed_R
+M75,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M8,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M85,lineage2,lineage2.2.1.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M86,lineage2,lineage2.2.1,2.0,R,2.0,R,mmpR I67fs+atpE A63L,1) Assoc w R+3) Uncertain significance,1,1.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.8769661361105303,1,1,RED_Confirmed_R
+M90,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M92,lineage1,lineage1.2.1.2,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+M99,lineage4,lineage4.4.2,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P101,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR W42R,3) Uncertain significance,1,-1.0,1.0,0.0,0.0,0.0,0.0,0,0,-2.8769661361105303,1,1,RED_Confirmed_R
+P103,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P110,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P116,lineage2,lineage2.2.1,0.03,S,0.06,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P118,lineage2,lineage2.2.1,0.06,S,0.125,S,Rv1979c V426I,3) Uncertain significance,0,-4.058893689053568,0.0,0.0,0.0,0.0,1.0,0,0,-4.916805529965987,0,0,GREEN_Susceptible
+P125,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P136,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P14,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P143,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P146,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P158,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR S68G,3) Uncertain significance,1,-1.0,0.80091552734375,0.0,0.0,0.0,0.0,0,0,-3.272804813686067,1,1,RED_Confirmed_R
+P159,lineage2,lineage2.2.1,0.25,R,1.0,R,WT,,1,-2.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P187,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P19,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P192,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P2,lineage2,lineage2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P200,lineage2,lineage2.2.1,0.06,S,0.5,S,mmpL5 T10M,Not graded,0,-4.058893689053568,0.0,0.0,0.0,0.3663736979166667,0.0,0,0,-5.243207649185509,0,0,GREEN_Susceptible
+P211,lineage2,lineage2.2.1.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P215,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P216,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P219,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P23,lineage2,lineage2.2.1,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P25,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P252,lineage4,lineage4.5,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P254,lineage2,lineage2.2.1,0.03,S,1.0,R,mmpR A86V,3) Uncertain significance,0,-5.058893689053568,0.22169596354166668,0.0,0.0,0.0,0.0,0,0,-4.4244642228916184,0,1,YELLOW_GrayZone_Alert
+P27,lineage2,lineage2.1,0.5,R,1.0,R,WT,,1,-1.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P281,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P284,lineage2,lineage2.2.1,0.03,S,0.125,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P32,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR A86V,3) Uncertain significance,1,-1.0,0.22169596354166668,0.0,0.0,0.0,0.0,0,0,-4.4244642228916184,0,1,YELLOW_GrayZone_Alert
+P41,lineage2,lineage2.2.1,0.25,R,0.5,S,mmpR A86V,3) Uncertain significance,1,-2.0,0.22169596354166668,0.0,0.0,0.0,0.0,0,0,-4.4244642228916184,0,1,YELLOW_GrayZone_Alert
+P42,lineage2,lineage2.2.1,0.03,S,0.5,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P5,lineage4,lineage4.4.2,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P51,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P53,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P54,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P64,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P66,lineage2,lineage2.2.1,1.0,R,1.0,R,mmpR A71D,Not graded,1,0.0,1.0,0.0,0.0,0.0,0.0,0,0,-2.8769661361105303,1,1,RED_Confirmed_R
+P74,lineage2,lineage2.2.1,0.03,S,0.25,S,WT,,0,-5.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+P84,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R100,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R103,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R104,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R105,lineage2,lineage2.2.1,0.25,R,0.5,S,Rv1979c L148P,Not graded,1,-2.0,0.0,0.0,0.0,0.0,1.0,0,0,-4.916805529965987,0,0,GREEN_Susceptible
+R11,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R12,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R125,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R14,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R140,lineage2,lineage2.2.1,0.008,S,0.125,S,WT,,0,-6.965784284662087,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R148,lineage2,lineage2.2.1,0.008,S,0.06,S,WT,,0,-6.965784284662087,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R154,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR Q51R+Rv1979c V426I,3) Uncertain significance,1,-1.0,1.0,0.0,0.0,0.0,1.0,1,0,-2.9285104495203482,1,1,RED_Confirmed_R
+R155,lineage2,lineage2.2.1,0.25,R,0.5,S,mmpL5 E723D,3) Uncertain significance,1,-2.0,0.0,0.0,0.0,0.17713216145833333,0.0,0,0,-5.047988494490648,0,0,GREEN_Susceptible
+R156,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R159,lineage2,lineage2.2.1,0.008,S,0.125,S,WT,,0,-6.965784284662087,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R160,lineage2,lineage2.2.1,0.5,R,1.0,R,mmpR E49fs+mmpR N71fs,1) Assoc w R,1,-1.0,1.0,0.0,0.0,0.0,0.0,1,1,-2.8769661361105303,1,1,RED_Confirmed_R
+R162,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R166,lineage4,lineage4.4.2,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R169,lineage2,lineage2.2.1,0.06,S,0.125,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R171,lineage4,lineage4.5,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R175,lineage2,lineage2.2.1.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R18,lineage2,lineage2.2.1,0.06,S,0.5,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R22,lineage2,lineage2.2.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R28,lineage4,lineage4,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R36,lineage2,lineage2.2.1,0.125,S,0.125,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R4,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R43,lineage2,lineage2.2.1,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R49,lineage2,lineage2.2.1,0.06,S,0.25,S,WT,,0,-4.058893689053568,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R79,lineage4,lineage4.5,0.125,S,0.5,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R83,lineage4,lineage4.4.2,0.125,S,0.25,S,WT,,0,-3.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R85,lineage2,lineage2.2.1,0.25,R,1.0,R,WT,,1,-2.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible
+R93,lineage2,lineage2.2.2,0.5,R,1.0,R,mmpL5 L709I,3) Uncertain significance,1,-1.0,0.0,0.0,0.0,0.0,0.0,0,0,-4.86526121655617,0,0,GREEN_Susceptible

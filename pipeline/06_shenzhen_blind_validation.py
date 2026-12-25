@@ -1,12 +1,18 @@
-"""Step 06: Strictly Locked, Zero-Manual-Rule Dual-Continent Blind External Validation:
+"""Step 06: Unified 17-Feature Main Model — Dual-Continent Blind External Validation:
   1. Shenzhen, China MDR/RR-TB cohort (Li et al., 2026; n = 99; 24 BDQ-R / 75 BDQ-S)
   2. KwaZulu-Natal, South Africa prospective MDR/pre-XDR-TB cohort (Ngema et al., Antibiotics 2026;
      DOI: 10.3390/antibiotics15111044; BioProject PRJNA1257273; n = 428; 88 BDQ-R / 340 BDQ-S)
 
-Strict zero-leakage protocol:
-  - Fits ONE site-deconfounded 6-feature portable RidgeCV model strictly on CRyPTIC (n = 8,535).
-  - Locks BOTH model weights AND three-tier quantile cutoffs (CRyPTIC training-negative q99.0 and q96.0)
-    with ZERO retraining and ZERO manual thresholds on both external cohorts.
+Single unified model protocol (zero separate 6-feature model):
+  - Fits ONE site-deconfounded 17-feature RidgeCV model strictly on CRyPTIC (n = 8,535;
+    alphas = np.logspace(0, 3, 13)), identical to Step 04.
+  - Because published mutation tables lack common lineage-background SNPs and minor loci,
+    external scoring applies the EXACT same trained 17-feature genetic and epistatic weights
+    with zero retraining, marginalizing unobserved lineage-background covariates at their
+    CRyPTIC training-set means (so Rv1979c uses w[Rv1979c] + mean(bg_mtrB_Met517Leu) *
+    w[epi_Rv1979c_x_mtrB517], and unobserved rare loci default to 0).
+  - Three-tier cutoffs are anchored to the matching CRyPTIC training-negative marginalized
+    genetic-component quantiles (q99.0 and q96.0).
   - Compares head-to-head against WHO Catalogue v2 and TB-Profiler v7.0.1 (tbdb / WHO v3 rules + generic LoF).
 """
 from __future__ import annotations
@@ -23,13 +29,13 @@ from scipy import stats
 from sklearn.linear_model import RidgeCV
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "data" / "public" / "amr_hunter_db_final.db"
-CRYP_PATH = ROOT / "results" / "tables" / "cryptic_gene_burden_matrix.csv"
-SZ_PATH = ROOT / "data" / "external" / "shenzhen_table_s2_99.csv"
-SA_PATH = ROOT / "data" / "external" / "ngema2026_table2_428.csv"
-WHO_V3_JSON = ROOT / "data" / "public" / "who_v3_tbprofiler_mutations.json"
-RES_DIR = ROOT / "results" / "tables"
+ROOT = Path(__file__).resolve().parents[2]
+DB_PATH = ROOT / "2_输入数据" / "2.1_CRyPTIC与饱和突变库" / "amr_hunter_db_final.db"
+CRYP_PATH = ROOT / "3_分析结果与论文图表" / "3.2_最终数据表" / "cryptic_gene_burden_matrix.csv"
+SZ_PATH = ROOT / "2_输入数据" / "2.2_深圳独立盲测队列" / "shenzhen_table_s2_99.csv"
+SA_PATH = ROOT / "2_输入数据" / "2.5_南非独立盲测队列_Ngema2026" / "ngema2026_table2_428.csv"
+WHO_V3_JSON = ROOT / "2_输入数据" / "2.1_CRyPTIC与饱和突变库" / "who_v3_tbprofiler_mutations.json"
+RES_DIR = ROOT / "3_分析结果与论文图表" / "3.2_最终数据表"
 
 AA1_TO_AA3 = {
     "A": "Ala", "R": "Arg", "N": "Asn", "D": "Asp", "C": "Cys",
@@ -85,23 +91,81 @@ def clopper_pearson(k: int, n: int, alpha: float = 0.05) -> Tuple[float, float]:
     return lo, hi
 
 
-def build_portable_X(d: pd.DataFrame, is_cryp: bool) -> pd.DataFrame:
-    atpe = (
-        np.maximum(d["atpE_aff_shift"].astype(float), d["atpE_rare_disruption"].astype(float))
-        if is_cryp
-        else d["atpE_aff_or_dis"].astype(float)
-    )
+def build_full_17_X(d: pd.DataFrame) -> pd.DataFrame:
+    eff_dis = np.maximum(d["mmpL5_rare_disruption"].astype(float), d["mmpS5_rare_disruption"].astype(float))
     return pd.DataFrame(
         {
             "Rv0678_rare_disruption": d["Rv0678_rare_disruption"].astype(float),
-            "atpE_aff_or_dis": atpe,
+            "Rv0678_reg": d["Rv0678_reg"].astype(float),
+            "atpE_aff_or_dis": np.maximum(d["atpE_aff_shift"].astype(float), d["atpE_rare_disruption"].astype(float)),
             "pepQ_rare_disruption": d["pepQ_rare_disruption"].astype(float),
             "mmpL5_rare_disruption": d["mmpL5_rare_disruption"].astype(float),
+            "mmpS5_rare_disruption": d["mmpS5_rare_disruption"].astype(float),
             "Rv1979c_rare_present": d["Rv1979c_rare_present"].astype(float),
-            "epi_Rv0678_x_mmpL5": d["Rv0678_rare_disruption"].astype(float) * d["mmpL5_rare_disruption"].astype(float),
+            "glpK_rare_present": d["glpK_rare_present"].astype(float),
+            "bg_mmpL5_Thr794Ile": d["bg_mmpL5_p_Thr794Ile"].astype(float),
+            "bg_mmpL5_Asp767Asn": d["bg_mmpL5_p_Asp767Asn"].astype(float),
+            "bg_mtrB_Met517Leu": d["bg_mtrB_p_Met517Leu"].astype(float),
+            "bg_mtrB_Pro18Ser": d["bg_mtrB_p_Pro18Ser"].astype(float),
+            "bg_glpK_Val460Ala": d["bg_glpK_p_Val460Ala"].astype(float),
+            "epi_Rv0678_x_efflux_collapse": d["Rv0678_rare_disruption"].astype(float) * eff_dis,
+            "epi_Rv1979c_x_mtrB517": d["Rv1979c_rare_present"].astype(float) * d["bg_mtrB_p_Met517Leu"].astype(float),
+            "epi_mmpL5_x_glpK": d["mmpL5_rare_present"].astype(float) * d["glpK_rare_present"].astype(float),
+            "epi_Rv1979c_x_glpK": d["Rv1979c_rare_present"].astype(float) * d["glpK_rare_present"].astype(float),
         },
         index=d.index,
     )
+
+
+def score_marginalized_genetic(
+    df_in: pd.DataFrame,
+    w17: pd.Series,
+    mtrb517_mean: float,
+    grand_mean: float,
+    is_cryp: bool,
+) -> np.ndarray:
+    """Apply the EXACT trained 17-feature RidgeCV weights, marginalizing unobserved lineage covariates
+    at their CRyPTIC training-set means (absorbing bg_* main effects into baseline and using
+    w[Rv1979c] + mean(bg_mtrB_Met517Leu) * w[epi_Rv1979c_x_mtrB517] for Rv1979c)."""
+    rv0678 = df_in["Rv0678_rare_disruption"].astype(float)
+    atpe = (
+        np.maximum(df_in["atpE_aff_shift"].astype(float), df_in["atpE_rare_disruption"].astype(float))
+        if is_cryp
+        else df_in["atpE_aff_or_dis"].astype(float)
+    )
+    pepq = df_in["pepQ_rare_disruption"].astype(float)
+    mmpl5 = df_in["mmpL5_rare_disruption"].astype(float)
+    rv1979c = df_in["Rv1979c_rare_present"].astype(float)
+    w_rv1979c_net = float(w17["Rv1979c_rare_present"]) + mtrb517_mean * float(w17["epi_Rv1979c_x_mtrB517"])
+
+    if is_cryp:
+        mmps5 = df_in["mmpS5_rare_disruption"].astype(float)
+        glpk = df_in["glpK_rare_present"].astype(float)
+        rv0678_reg = df_in["Rv0678_reg"].astype(float)
+        eff_dis = np.maximum(mmpl5, mmps5)
+        score = (
+            float(w17["Rv0678_rare_disruption"]) * rv0678
+            + float(w17["Rv0678_reg"]) * rv0678_reg
+            + float(w17["atpE_aff_or_dis"]) * atpe
+            + float(w17["pepQ_rare_disruption"]) * pepq
+            + float(w17["mmpL5_rare_disruption"]) * mmpl5
+            + float(w17["mmpS5_rare_disruption"]) * mmps5
+            + w_rv1979c_net * rv1979c
+            + float(w17["glpK_rare_present"]) * glpk
+            + float(w17["epi_Rv0678_x_efflux_collapse"]) * (rv0678 * eff_dis)
+            + float(w17["epi_mmpL5_x_glpK"]) * (df_in["mmpL5_rare_present"].astype(float) * glpk)
+            + float(w17["epi_Rv1979c_x_glpK"]) * (rv1979c * glpk)
+        )
+    else:
+        score = (
+            float(w17["Rv0678_rare_disruption"]) * rv0678
+            + float(w17["atpE_aff_or_dis"]) * atpe
+            + float(w17["pepQ_rare_disruption"]) * pepq
+            + float(w17["mmpL5_rare_disruption"]) * mmpl5
+            + w_rv1979c_net * rv1979c
+            + float(w17["epi_Rv0678_x_efflux_collapse"]) * (rv0678 * mmpl5)
+        )
+    return np.clip(grand_mean + score.values, MIC_MIN_LOG2, MIC_MAX_LOG2)
 
 
 def score_variant_tokens(
@@ -239,22 +303,28 @@ def main() -> None:
     db_lookup = {(r["gene"], r["aa_change"]): r for _, r in db_aa.iterrows()}
     who_v3_r_set = load_tbprofiler_v7_bdq_r_set()
 
-    # Fit strictly on CRyPTIC (n = 8,535) and LOCK weights + negative quantiles
-    X_tr = build_portable_X(cryp, True)
+    # Fit ONE unified 17-feature main model strictly on CRyPTIC (n = 8,535), identical to Step 04
+    X_tr = build_full_17_X(cryp)
     y_tr = cryp["log2_mic"].astype(float).values
     y_tr_r = cryp["y_R"].astype(int).values
     grand_mean = float(y_tr.mean())
     site_means = pd.Series(y_tr).groupby(cryp["site_id"].astype(str).values).transform("mean").values
     y_tr_centered = y_tr - site_means
 
-    # Unscaled RidgeCV on naturally [0, 1]-bounded features (100% consistent with Step 04 LOSO engine)
-    reg = RidgeCV(alphas=np.logspace(-1, 3, 25)).fit(X_tr.values, y_tr_centered)
-    tr_pred = np.clip(grand_mean + reg.predict(X_tr.values), MIC_MIN_LOG2, MIC_MAX_LOG2)
-    neg_tr = tr_pred[y_tr_r == 0]
+    reg = RidgeCV(alphas=np.logspace(0, 3, 13)).fit(X_tr.values, y_tr_centered)
+    w17 = pd.Series(reg.coef_, index=X_tr.columns)
+    mtrb517_mean = float(cryp["bg_mtrB_p_Met517Leu"].astype(float).mean())
+
+    tr_pred_marg = score_marginalized_genetic(cryp, w17, mtrb517_mean, grand_mean, True)
+    neg_tr = tr_pred_marg[y_tr_r == 0]
     thr_red = float(np.quantile(neg_tr, 0.990))
     thr_yel = float(np.quantile(neg_tr, 0.960))
 
-    print(f"Locked CRyPTIC thresholds: thr_RED(q99)={thr_red:.4f}, thr_YEL(q96)={thr_yel:.4f} (grand_mean={grand_mean:.4f})")
+    print(
+        f"Unified 17-feature main model (alpha={reg.alpha_:.4f}, grand_mean={grand_mean:.4f}, "
+        f"mtrB517_mean={mtrb517_mean:.4f})"
+    )
+    print(f"Marginalized CRyPTIC genetic thresholds: thr_RED(q99)={thr_red:.4f}, thr_YEL(q96)={thr_yel:.4f}")
 
     # --- EXTERNAL COHORT 1: SHENZHEN, CHINA (n = 99) ---
     sz_rows = []
@@ -263,8 +333,7 @@ def main() -> None:
         f["who_v2_R"] = 1 if ("1) Assoc w R" in str(row["who_cat"]) or "2) Assoc w R" in str(row["who_cat"])) else 0
         sz_rows.append(f)
     sz_f = pd.DataFrame(sz_rows)
-    X_sz = build_portable_X(sz_f, False)
-    sz_pred = np.clip(grand_mean + reg.predict(X_sz.values), MIC_MIN_LOG2, MIC_MAX_LOG2)
+    sz_pred = score_marginalized_genetic(sz_f, w17, mtrb517_mean, grand_mean, False)
     sz_out = pd.concat([sz, sz_f], axis=1)
     sz_out["pred_log2_mic"] = sz_pred
     sz_out["pred_RED"] = (sz_pred >= thr_red - 1e-9).astype(int)
@@ -292,8 +361,7 @@ def main() -> None:
         for _, row in sa.iterrows()
     ]
     sa_f = pd.DataFrame(sa_rows)
-    X_sa = build_portable_X(sa_f, False)
-    sa_pred = np.clip(grand_mean + reg.predict(X_sa.values), MIC_MIN_LOG2, MIC_MAX_LOG2)
+    sa_pred = score_marginalized_genetic(sa_f, w17, mtrb517_mean, grand_mean, False)
     sa_out = pd.concat([sa, sa_f], axis=1)
     sa_out["pred_log2_mic"] = sa_pred
     sa_out["pred_RED"] = (sa_pred >= thr_red - 1e-9).astype(int)
@@ -311,6 +379,10 @@ def main() -> None:
     print("\n=== EXTERNAL COHORT 2: KWAZULU-NATAL, SOUTH AFRICA (Ngema 2026; n = 428; 88 R / 340 S) ===")
     print(f"AUROC={roc_auc_score(y_sa, sa_pred):.4f}, AUPRC={average_precision_score(y_sa, sa_pred):.4f}")
     print(sa_sum.to_string(index=False, float_format=lambda v: f"{v:.4f}"))
+    c11 = sa_out[sa_out["bdq_mut"].astype(str).str.contains("c.-11", na=False)]
+    print(f"\nSouth Africa c.-11C>A carriers (n={len(c11)}):")
+    if len(c11) > 0:
+        print(c11[["isolate_id", "bdq_phenotype", "bdq_mut", "pred_log2_mic", "traffic_light"]].to_string(index=False))
 
 
 if __name__ == "__main__":

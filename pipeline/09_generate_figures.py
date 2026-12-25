@@ -20,10 +20,12 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 import numpy as np
 import pandas as pd
+from scipy import stats
+from sklearn.metrics import average_precision_score, roc_auc_score
 
-ROOT = Path(__file__).resolve().parents[1]
-RES_DIR = ROOT / "results" / "tables"
-FIG_DIR = ROOT / "results" / "figures"
+ROOT = Path(__file__).resolve().parents[2]
+RES_DIR = ROOT / "3_分析结果与论文图表" / "3.2_最终数据表"
+FIG_DIR = ROOT / "3_分析结果与论文图表" / "3.1_论文主图"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
@@ -379,15 +381,20 @@ def make_figure4() -> None:
             label=rf"{prefix} ($\it{{n}}$={len(sub)})", zorder=4
         )
     ax.axvline(np.log2(0.18), color="#475569", ls=":", lw=1.1, label="Clinical CC (0.125/0.25 µg/mL)")
-    ax.axhline(-3.9949, color="#dc2626", ls="--", lw=1.0, alpha=0.8)
-    ax.axhline(-4.8208, color="#d97706", ls="--", lw=1.0, alpha=0.8)
-    ax.text(-6.95, -3.91, "CRyPTIC q99 (High-conf. R)", fontsize=7.5, color="#b91c1c", fontweight="bold")
-    ax.text(-6.95, -4.73, "CRyPTIC q96 (Gray-zone)", fontsize=7.5, color="#b45309", fontweight="bold")
+    ax.axhline(-4.1075, color="#dc2626", ls="--", lw=1.0, alpha=0.8)
+    ax.axhline(-4.7747, color="#d97706", ls="--", lw=1.0, alpha=0.8)
+    ax.text(-6.95, -4.02, "CRyPTIC q99 (High-conf. R)", fontsize=7.5, color="#b91c1c", fontweight="bold")
+    ax.text(-6.95, -4.69, "CRyPTIC q96 (Gray-zone)", fontsize=7.5, color="#b45309", fontweight="bold")
+    r_p, p_p = stats.pearsonr(sz["pred_log2_mic"], sz["log2_mic"])
+    r_s, p_s = stats.spearmanr(sz["pred_log2_mic"], sz["log2_mic"])
+    sz_auc = roc_auc_score(sz["y_R"], sz["pred_log2_mic"])
+    sz_ap = average_precision_score(sz["y_R"], sz["pred_log2_mic"])
+    sa_auc = roc_auc_score(sa["y_R"], sa["pred_log2_mic"])
     ax.text(
         0.03, 0.96,
-        r"Pearson $\it{r}$ = 0.646 ($\it{p} = 5.1 \times 10^{-13}$)" + "\n"
-        + r"Spearman $\rho$ = 0.511 ($\it{p} = 6.7 \times 10^{-8}$)" + "\n"
-        + "AUROC = 0.828 | AUPRC = 0.764",
+        rf"Pearson $\it{{r}}$ = {r_p:.3f} ($\it{{p}} = {fmt_sci_p(p_p)}$)" + "\n"
+        + rf"Spearman $\rho$ = {r_s:.3f} ($\it{{p}} = {fmt_sci_p(p_s)}$)" + "\n"
+        + f"AUROC = {sz_auc:.3f} | AUPRC = {sz_ap:.3f}",
         transform=ax.transAxes, va="top", fontsize=7.8,
         bbox=dict(boxstyle="round,pad=0.35", facecolor="#f8fafc", edgecolor="#cbd5e1")
     )
@@ -460,7 +467,7 @@ def make_figure4() -> None:
     ax.set_ylim(0, 122)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_ylabel("Percentage (%)", fontsize=9.2)
-    add_panel_label(ax, "C", r"South Africa blind validation ($\it{n}$ = 428; AUROC = 0.983)", x_offset=-0.12)
+    add_panel_label(ax, "C", rf"South Africa blind validation ($\it{{n}}$ = 428; AUROC = {sa_auc:.3f})", x_offset=-0.12)
     ax.legend(fontsize=7.3, loc="lower left", frameon=True, facecolor="white", edgecolor="#e2e8f0", framealpha=0.95)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -703,7 +710,7 @@ def make_figure_s1_flow() -> None:
         ax, 0.365, 0.575, 0.275, 0.135,
         "Within-Fold 5×5 CV & LOSO Protocol",
         "Fitted strictly inside training folds:\n"
-        + "• Site centering, epistasis screen, RidgeCV\n"
+        + "• Site centering, RidgeCV weight estimation\n"
         + "• Negative-class q99 (High-conf. R) & q96 (Gray-zone)",
         ec="#2563eb", title_c="#1e40af"
     )
@@ -738,7 +745,7 @@ def make_figure_s1_flow() -> None:
         ax, 0.705, 0.755, 0.260, 0.150,
         "External 1: Shenzhen, China (n = 99)",
         "MDR/RR-TB (Li et al., 2026; 24 R / 75 S; 89.9% L2)\n"
-        + r"MIC $\it{r}$ = 0.646, AUROC = 0.828 (Direct validation)" + "\n"
+        + r"MIC $\it{r}$ = 0.645, AUROC = 0.796 (Direct validation)" + "\n"
         + "AMR-Hunter R+Gray: 66.7% @ 98.7% Spec (2.0× WHO v2)",
         fc="#ffffff", ec="#c2410c", title_c="#9a3412", lw=1.7
     )
@@ -746,7 +753,7 @@ def make_figure_s1_flow() -> None:
         ax, 0.705, 0.560, 0.260, 0.155,
         "External 2: South Africa (n = 428)",
         "KwaZulu-Natal (Ngema 2026; PRJNA1257273)\n"
-        + "88 R / 340 S | AUROC = 0.983 (Direct validation)\n"
+        + "88 R / 340 S | AUROC = 0.938 (Direct validation)\n"
         + "AMR-Hunter R+Gray: 93.2% @ 98.5% Spec\n"
         + r"(vs. WHO v2 $\it{p}$=0.002; vs. TB-Prof v7 $\it{p}$=0.013)",
         fc="#fffbeb", ec="#d97706", title_c="#92400e", lw=1.7
@@ -761,7 +768,7 @@ def make_figure_s1_flow() -> None:
     _flow_box(
         ax, 0.705, 0.205, 0.260, 0.125,
         "Clean Surveillance Cohort (n = 1,170)",
-        "Clinical alert-burden evaluation (96.92% Predicted S)\n"
+        "Clinical alert-burden evaluation (98.21% Predicted S)\n"
         + "20-subclade CMH convergent co-mutation screen",
         fc="#ffffff", ec="#c2410c", title_c="#9a3412", lw=1.6
     )
