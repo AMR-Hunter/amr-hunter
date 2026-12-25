@@ -55,8 +55,8 @@ def load_clean_tables() -> list[tuple[str, str, pd.DataFrame]]:
         ("Table_S8_Carrier_MIC", "Full-carrier MIC distribution (R, Gray-zone S 0.25, Clear S <=0.12) for recurrent core-gene variants in CRyPTIC", t8),
         ("Table_S9_Shenzhen_99", "Strictly locked blind external validation on Shenzhen, China MDR/RR-TB cohort (Li et al., 2026; n = 99; 24 R / 75 S)", t9),
         ("Table_S10_SouthAfrica_428", "Strictly locked blind external validation on KwaZulu-Natal, South Africa cohort (Ngema et al., 2026; PRJNA1257273; n = 428; 88 R / 340 S)", t10),
-        ("Table_S11_Chinese_WGS_Panel", "Rare variant prevalence across BDQ core loci and 2026 CRISPRi targets in Chinese clinical WGS (n = 1,170 clean isolates)", t11_panel),
-        ("Table_S12_Chinese_WGS_CMH", "Top 20-subclade CMH phylogenetically deconfounded convergent co-mutation pairs (FDR q < 0.05) in Chinese clinical WGS (n = 1,170)", t11_cmh),
+        ("Table_S11_Shenzhen_WGS_Panel", "Rare variant prevalence across BDQ core loci and 2026 CRISPRi targets in Shenzhen routine clinical WGS (n = 1,170 clean isolates)", t11_panel),
+        ("Table_S12_Shenzhen_WGS_CMH", "Top 20-subclade CMH phylogenetically deconfounded convergent co-mutation pairs (FDR q < 0.05) in Shenzhen routine clinical WGS (n = 1,170)", t11_cmh),
     ]
 
 

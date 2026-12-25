@@ -694,7 +694,7 @@ def make_figure_s1_flow() -> None:
     _flow_box(
         ax, 0.365, 0.765, 0.275, 0.140,
         "CRyPTIC Global BDQ Cohort (n = 8,535)",
-        "QC-passed WGS + quantitative BDQ MIC (15 sites)\n"
+        "QC-passed WGS + quantitative BDQ MIC (10 sites)\n"
         + r"71 Resistant (MIC ≥ 0.5) / 8,464 Susceptible (≤ 0.25)" + "\n"
         + "Includes 154 gray-zone S isolates at 0.25 µg/mL",
         ec="#1d4ed8", title_c="#1e3a8a", lw=1.8
@@ -753,8 +753,8 @@ def make_figure_s1_flow() -> None:
     )
     _flow_box(
         ax, 0.705, 0.370, 0.260, 0.125,
-        "Chinese Clinical WGS Intake (n = 1,183)",
-        "Routine de-identified clinical isolates (73% Beijing)\n"
+        "Shenzhen Routine WGS Intake (n = 1,183)",
+        "Institutional TB-SMART isolates (73% Beijing)\n"
         + "QC filter: excluded 13 hypermutators (>2,500 SNPs)",
         ec="#c2410c", title_c="#9a3412"
     )
