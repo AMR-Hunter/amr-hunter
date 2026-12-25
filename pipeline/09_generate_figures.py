@@ -724,7 +724,7 @@ def make_figure_s1_flow() -> None:
     _flow_box(
         ax, 0.365, 0.055, 0.275, 0.125,
         "Non-WHO v3 / TB-Profiler v7 (n = 8,238)",
-        "Excluded 297 isolates with TB-Profiler v7 R calls\n"
+        "Excluded 137 TB-Profiler v7 R calls (from n = 8,375)\n"
         + "Evaluates 38 residual R (LOSO AUROC = 0.733)",
         ec="#2563eb", title_c="#1e40af"
     )
