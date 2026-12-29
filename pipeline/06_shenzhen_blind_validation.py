@@ -176,7 +176,7 @@ def score_variant_tokens(
                     else 0.0
                 )
                 aff_sh = (
-                    float(np.clip((wt_aff - float(rec["boltz_aff"])) / 0.25, 0.0, 1.0))
+                    float(np.clip((float(rec["boltz_aff"]) - wt_aff) / 0.25, 0.0, 1.0))
                     if (gene == "atpE" and pd.notna(rec["boltz_aff"]))
                     else 0.0
                 )
@@ -275,7 +275,7 @@ def main() -> None:
     db_aa = db_mut.groupby(["gene", "aa_change"], as_index=False).agg(
         evo_delta=("evo_delta", "min"),
         boltz_plddt=("boltz_plddt", "min"),
-        boltz_aff=("boltz_affinity_pred_value", "min"),
+        boltz_aff=("boltz_affinity_pred_value", "max"),
     )
     db_lookup = {(r["gene"], r["aa_change"]): r for _, r in db_aa.iterrows()}
     who_v3_r_set = load_tbprofiler_v7_bdq_r_set()

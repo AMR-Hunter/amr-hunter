@@ -115,7 +115,8 @@ def main() -> None:
     print(wt_ref.to_string(index=False))
 
     # Build lookup 1: by (gene, aa_norm) for protein substitutions & nonsense
-    # Note: lower boltz_affinity_pred_value = weaker BDQ binding in atpE -> aggregate with "min"
+    # Official Boltz-2 affinity_pred_value = log10(IC50 in uM): HIGHER = weaker binding = resistance escape
+    # -> aggregate with "max" (worst predicted binding loss per amino-acid substitution)
     db_mut["aa_norm"] = db_mut["aa_change"].map(normalize_aa)
     db_aa = (
         db_mut[db_mut["aa_norm"] != ""]
@@ -125,12 +126,12 @@ def main() -> None:
             boltz_ptm=("boltz_ptm", "min"),
             boltz_iptm=("boltz_iptm", "min"),
             boltz_plddt=("boltz_plddt", "min"),
-            boltz_aff=("boltz_affinity_pred_value", "min"),
+            boltz_aff=("boltz_affinity_pred_value", "max"),
             db_status=("status", "first"),
         )
     )
 
-    # Export explicit atpE Boltz-2 positive-control affinity table (vs. synonymous WT median)
+    # Export explicit atpE canonical comparison table (Evo 2 vs. monomeric Boltz-2 log10(IC50 uM))
     atpe_syn_mask = (
         (db_mut["gene"] == "atpE")
         & (db_mut["region_type"] == "CDS")
@@ -138,28 +139,35 @@ def main() -> None:
         & db_mut["boltz_affinity_pred_value"].notna()
     )
     wt_aff_atpe_syn = float(db_mut.loc[atpe_syn_mask, "boltz_affinity_pred_value"].median())
-    known_atpe = ["D28V", "D28A", "D28G", "D28N", "E61D", "A63P", "A63V", "I66M", "I66V", "L59V"]
-    atpe_ctrl = db_aa[(db_aa["gene"] == "atpE") & (db_aa["aa_norm"].isin([f"p.{a}" for a in known_atpe]))].copy()
-    if len(atpe_ctrl) == 0:
-        atpe_ctrl = (
-            db_mut[(db_mut["gene"] == "atpE") & (db_mut["aa_change"].isin(known_atpe))]
-            .groupby("aa_change", as_index=False)
-            .agg(
-                evo_delta=("evo_delta", "min"),
-                boltz_plddt=("boltz_plddt", "min"),
-                boltz_aff=("boltz_affinity_pred_value", "min"),
-            )
-            .rename(columns={"aa_change": "variant"})
+    role_map = {
+        "A63P": "Canonical_R", "D28A": "Canonical_R", "D28V": "Canonical_R",
+        "D28G": "Canonical_R", "D28N": "Canonical_R", "E61D": "Canonical_R",
+        "I66M": "Canonical_R", "A63V": "Canonical_R",
+        "L59V": "Reduced_Susc_Reported",
+        "I66V": "Neutral_Control",
+    }
+    known_atpe = list(role_map.keys())
+    atpe_ctrl = (
+        db_mut[(db_mut["gene"] == "atpE") & (db_mut["aa_change"].isin(known_atpe))]
+        .groupby("aa_change", as_index=False)
+        .agg(
+            evo_delta=("evo_delta", "min"),
+            boltz_plddt=("boltz_plddt", "min"),
+            boltz_aff=("boltz_affinity_pred_value", "max"),
         )
-    else:
-        atpe_ctrl = atpe_ctrl.rename(columns={"aa_norm": "variant"})
-    atpe_ctrl["wt_syn_median_affinity"] = wt_aff_atpe_syn
-    atpe_ctrl["affinity_loss_wt_minus_mt"] = atpe_ctrl["wt_syn_median_affinity"] - atpe_ctrl["boltz_aff"]
-    atpe_ctrl["affinity_shift_scaled"] = np.clip(atpe_ctrl["affinity_loss_wt_minus_mt"] / 0.25, 0.0, 1.0)
-    atpe_ctrl = atpe_ctrl.sort_values("affinity_loss_wt_minus_mt", ascending=False)
-    atpe_ctrl[["variant", "evo_delta", "boltz_plddt", "boltz_aff", "wt_syn_median_affinity", "affinity_loss_wt_minus_mt", "affinity_shift_scaled"]].to_csv(
-        RESULTS_DIR / "merged_atpe_boltz_positive_controls.csv", index=False
+        .rename(columns={"aa_change": "variant", "boltz_aff": "boltz_aff_log10_ic50_uM"})
     )
+    atpe_ctrl["role"] = atpe_ctrl["variant"].map(role_map)
+    atpe_ctrl["evo_disruption_scaled"] = np.clip(-atpe_ctrl["evo_delta"], 0.0, 15.0) / 15.0
+    atpe_ctrl["wt_syn_median_affinity"] = wt_aff_atpe_syn
+    atpe_ctrl["delta_log10_ic50_mt_minus_wt"] = atpe_ctrl["boltz_aff_log10_ic50_uM"] - atpe_ctrl["wt_syn_median_affinity"]
+    atpe_ctrl["boltz_affinity_shift_scaled"] = np.clip(atpe_ctrl["delta_log10_ic50_mt_minus_wt"] / 0.25, 0.0, 1.0)
+    atpe_ctrl = atpe_ctrl.sort_values(["evo_disruption_scaled", "delta_log10_ic50_mt_minus_wt"], ascending=[False, False])
+    atpe_ctrl[[
+        "variant", "role", "evo_delta", "evo_disruption_scaled", "boltz_plddt",
+        "boltz_aff_log10_ic50_uM", "wt_syn_median_affinity",
+        "delta_log10_ic50_mt_minus_wt", "boltz_affinity_shift_scaled",
+    ]].to_csv(RESULTS_DIR / "merged_atpe_boltz_positive_controls.csv", index=False)
 
     # Build lookup 2: by (gene, pos, ref, alt) for c. coding SNVs and c.- regulatory SNVs
     db_nt = (
@@ -236,10 +244,10 @@ def main() -> None:
     )
     m.loc[m["is_synonymous"] == 1, "boltz_disruption"] = 0.0
 
-    # 3) atpE affinity shift (lower boltz_affinity_pred_value = weaker BDQ binding = resistance escape)
+    # 3) atpE affinity shift (official Boltz-2 log10(IC50 in uM): HIGHER = weaker BDQ binding = resistance escape)
     m["affinity_shift"] = np.where(
         (m["gene"] == "atpE") & m["boltz_aff"].notna() & m["wt_aff"].notna(),
-        np.clip((m["wt_aff"] - m["boltz_aff"]) / 0.25, 0.0, 1.0),
+        np.clip((m["boltz_aff"] - m["wt_aff"]) / 0.25, 0.0, 1.0),
         0.0,
     )
 

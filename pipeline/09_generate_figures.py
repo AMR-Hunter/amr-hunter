@@ -314,14 +314,24 @@ def make_figure3() -> None:
     xc = np.arange(len(strata))
     wc = 0.19
     for j, (mk, ml, mc) in enumerate(methods_c):
-        vals = [100 * float(mic_str[(mic_str["mic_stratum"] == s) & (mic_str["method"] == mk)]["Sensitivity"].iloc[0]) for s in strata]
+        vals, lo_e, hi_e = [], [], []
+        for s in strata:
+            row_s = mic_str[(mic_str["mic_stratum"] == s) & (mic_str["method"] == mk)].iloc[0]
+            v = 100.0 * float(row_s["Sensitivity"])
+            ci_lo = 100.0 * float(row_s["CI95_lo"])
+            ci_hi = 100.0 * float(row_s["CI95_hi"])
+            vals.append(v)
+            lo_e.append(max(0.0, v - ci_lo))
+            hi_e.append(max(0.0, ci_hi - v))
         pos = xc + (j - 1.5) * wc
-        b = ax.bar(pos, vals, wc, label=ml, color=mc)
-        for bar, v in zip(b, vals):
-            ax.text(bar.get_x() + bar.get_width() / 2, v + 1.2, f"{v:.0f}%", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
+        b = ax.bar(pos, vals, wc, label=ml, color=mc,
+                   yerr=[lo_e, hi_e], capsize=2.8, error_kw={"elinewidth": 0.9, "ecolor": "#334155"})
+        for bar, v, he in zip(b, vals, hi_e):
+            ax.text(bar.get_x() + bar.get_width() / 2, v + he + 1.4, f"{v:.0f}%", ha="center", va="bottom", fontsize=6.9, fontweight="bold")
     ax.set_xticks(xc)
     ax.set_xticklabels(st_lbl, fontsize=8.8)
-    ax.set_ylim(0, 90)
+    ax.set_ylim(0, 112)
+    ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_ylabel("Sensitivity within MIC stratum (%)", fontsize=9.2)
     add_panel_label(ax, "C", "Sensitivity across resistant MIC strata", x_offset=-0.12)
     ax.legend(fontsize=7.6, loc="upper right", frameon=False)
@@ -650,9 +660,9 @@ def make_figure_s1_flow() -> None:
     _flow_arrow(ax, 0.167, 0.210, 0.167, 0.168, "#0f766e")
 
     _flow_box(ax, 0.365, 0.765, 0.275, 0.140, "CRyPTIC Global BDQ Cohort (n = 8,535)",
-              "QC-passed WGS + quantitative BDQ MIC (10 sites)\n"
+              "From 12,289 compendium (excl. 3,754 w/o HIGH BDQ MIC)\n"
               + "71 Resistant (MIC ≥ 0.5) / 8,464 Susceptible (≤ 0.25)\n"
-              + "Includes 154 gray-zone S isolates at 0.25 µg/mL",
+              + "10 sites; incl. 154 gray-zone S at 0.25 µg/mL",
               ec="#1d4ed8", title_c="#1e3a8a", lw=1.8)
     _flow_box(ax, 0.365, 0.575, 0.275, 0.135, "Within-Fold 5×5 CV & LOSO Protocol",
               "13 biology-prior features (zero CV selection leakage):\n"
@@ -665,11 +675,11 @@ def make_figure_s1_flow() -> None:
               ec="#2563eb", title_c="#1e40af")
     _flow_box(ax, 0.365, 0.225, 0.275, 0.125, "Non-WHO v2 (+LoF) Stratified (n = 8,427)",
               "Excluded 108 isolates with WHO v2 (+LoF) R calls\n"
-              + "Evaluates 53 missed R (LOSO AUROC = 0.750)",
+              + "Evaluates 53 missed R (unseen site transfer)",
               ec="#2563eb", title_c="#1e40af")
     _flow_box(ax, 0.365, 0.055, 0.275, 0.125, "Non-TB-Profiler v7.0.1 Stratified (n = 8,238)",
               "Excluded 137 TB-Profiler v7.0.1 R calls (from n = 8,375)\n"
-              + "Evaluates 38 residual R (LOSO AUROC = 0.737)",
+              + "Evaluates 38 residual R (unseen site transfer)",
               ec="#2563eb", title_c="#1e40af")
     _flow_arrow(ax, 0.502, 0.765, 0.502, 0.713, "#1d4ed8")
     _flow_arrow(ax, 0.502, 0.575, 0.502, 0.523, "#1d4ed8")

@@ -17,19 +17,40 @@ def load_clean_tables() -> list[tuple[str, str, pd.DataFrame]]:
     t1 = pd.read_csv(RES_DIR / "merged_satdb_per_gene_audit.csv", low_memory=False)
     t2 = pd.read_csv(RES_DIR / "deconfounded_main_effects_mic.csv", low_memory=False)
 
-    # Table S3: Complete 13-Feature Model Parameters + atpE Boltz-2 Positive Controls
+    # Table S3: Complete 13-Feature Model Parameters + Exact Formulas + atpE Evo 2 vs Monomeric Boltz-2 Comparison
     w13 = pd.read_csv(RES_DIR / "merged_zero_leakage_receipt_weights.csv", low_memory=False)
     w13.insert(0, "block", "Finalized_13_Feature_RidgeCV_Parameters")
+    f_note = pd.DataFrame([
+        {
+            "block": "Exact_Prediction_Formula",
+            "feature": "Full_13_mode_Shenzhen_WGS_1170",
+            "feature_group": "Formula: y_hat = grand_mean + ridge_intercept + sum(w_j * x_j) = grand_mean + sum(w_j * (x_j - cryptic_train_mean_j)); clipped to [log2(0.008), log2(4.0)]",
+        },
+        {
+            "block": "Exact_Prediction_Formula",
+            "feature": "Marginalized_mode_External_SZ_SA",
+            "feature_group": "Formula: y_hat = grand_mean + sum_observed(w_j * x_j); unobserved bg_* covariates fixed at training means (absorbed into baseline); clipped to [log2(0.008), log2(4.0)]",
+        },
+    ])
     atpe_ctrl = pd.read_csv(RES_DIR / "merged_atpe_boltz_positive_controls.csv", low_memory=False)
-    atpe_ctrl.insert(0, "block", "atpE_Boltz2_Positive_Controls")
-    t3 = pd.concat([w13, atpe_ctrl], ignore_index=True)
+    atpe_ctrl.insert(0, "block", "atpE_Evo2_vs_Monomeric_Boltz2")
+    t3 = pd.concat([w13, f_note, atpe_ctrl], ignore_index=True)
 
     # Table S4: Unified Within-Fold Ablation (Epistasis LOSO/5x5 CV + 6-Arm Factorial Component Ablation)
     t4_net = pd.read_csv(RES_DIR / "merged_zero_leakage_benchmark.csv", low_memory=False)
     t4_net.insert(0, "ablation_block", "Prior_Epistasis_Ablation")
     t4_comp = pd.read_csv(RES_DIR / "merged_component_ablation.csv", low_memory=False)
     t4_comp.insert(0, "ablation_block", "Factorial_Component_Ablation")
-    t4 = pd.concat([t4_net, t4_comp], ignore_index=True)
+    t4 = pd.concat([t4_net, t4_comp], ignore_index=True).rename(columns={
+        "RED_TP": "HighConf_R_TP", "RED_FP": "HighConf_R_FP",
+        "RED_recall_R": "HighConf_R_Sens", "RED_spec_R": "HighConf_R_Spec", "RED_ppv_R": "HighConf_R_PPV",
+        "RED_FP_sd": "HighConf_R_FP_sd",
+        "RY_TP": "R_and_GrayZone_TP", "RY_FP": "R_and_GrayZone_FP",
+        "RY_recall_R": "R_and_GrayZone_Sens", "RY_spec_R": "R_and_GrayZone_Spec", "RY_ppv_R": "R_and_GrayZone_PPV",
+        "RY_recall_ElevMIC": "R_and_GrayZone_ElevMIC_Sens",
+        "RY_FP_sd": "R_and_GrayZone_FP_sd", "RY_recall_R_sd": "R_and_GrayZone_Sens_sd",
+        "RY_recall_ElevMIC_sd": "R_and_GrayZone_ElevMIC_Sens_sd",
+    })
 
     # Table S5: Clean Matched-Denominator Comparator Benchmark (exclude legacy TB-Profiler v6.7.0)
     t5 = pd.read_csv(RES_DIR / "merged_fair_comparator_benchmark.csv", low_memory=False)
@@ -41,7 +62,12 @@ def load_clean_tables() -> list[tuple[str, str, pd.DataFrame]]:
     })
 
     # Table S6: Stratified non-WHO v2 (+LoF) AND non-TB-Profiler v7.0.1 validation
-    t6 = pd.read_csv(RES_DIR / "merged_cryptic_novel_vs_who_stratified.csv", low_memory=False)
+    t6 = pd.read_csv(RES_DIR / "merged_cryptic_novel_vs_who_stratified.csv", low_memory=False).rename(columns={
+        "RED_TP": "HighConf_R_TP", "RED_FP": "HighConf_R_FP",
+        "RED_rec": "HighConf_R_Sens", "RED_spec": "HighConf_R_Spec", "RED_ppv": "HighConf_R_PPV",
+        "RY_TP": "R_and_GrayZone_TP", "RY_FP": "R_and_GrayZone_FP",
+        "RY_rec": "R_and_GrayZone_Sens", "RY_spec": "R_and_GrayZone_Spec", "RY_ppv": "R_and_GrayZone_PPV",
+    })
 
     # Table S7: Resistant BDQ MIC-Stratified Sensitivity
     t7 = pd.read_csv(RES_DIR / "merged_cryptic_mic_stratified_recall.csv", low_memory=False)
@@ -53,7 +79,10 @@ def load_clean_tables() -> list[tuple[str, str, pd.DataFrame]]:
     })
 
     # Table S8: Variant-Level Carrier MIC Distribution (recurrent core-gene variants)
-    t8 = pd.read_csv(RES_DIR / "merged_cryptic_core_variant_carrier_mic.csv", low_memory=False)
+    t8 = pd.read_csv(RES_DIR / "merged_cryptic_core_variant_carrier_mic.csv", low_memory=False).rename(columns={
+        "n_AMR_RED": "n_AMR_HighConf_R",
+        "n_AMR_RY": "n_AMR_R_and_GrayZone",
+    })
 
     # Tables S9-S10: External Validation (standardized column & tier names, Rv0678 unified)
     tier_map = {
@@ -91,7 +120,7 @@ def load_clean_tables() -> list[tuple[str, str, pd.DataFrame]]:
     return [
         ("Table_S1_BDQ_SatDB", "True molecular-biology consequence audit of core modeled BDQ-SatDB (39,156 unique SNVs: 26,227 missense, 999 nonsense, 78 start-lost, 79 stop-lost, 9,607 synonymous; + 2,166 Rv0678 regulatory) and Boltz-2 coverage (9,580 structures)", t1),
         ("Table_S2_Main_Effects", "Site- and lineage-deconfounded gene-level main effects on quantitative BDQ log2(MIC) in CRyPTIC (n = 8,535)", t2),
-        ("Table_S3_Model_Parameters", "Complete finalized 13-feature prior-epistasis RidgeCV parameters (all weights, alpha, intercept, full-13 & marginalized q99/q96 cutoffs) and atpE Boltz-2 positive-control binding-affinity shifts", t3),
+        ("Table_S3_Model_Parameters", "Complete finalized 13-feature prior-epistasis RidgeCV parameters (weights, alpha, grand_mean, ridge_intercept, exact Full-13 & Marginalized formulas, q99/q96 cutoffs) and atpE canonical comparison (Evo 2 vs. monomeric Boltz-2 log10[IC50 uM])", t3),
         ("Table_S4_Ablation", "Unified within-fold ablation benchmark: prior-epistasis ablation (LOSO & Repeated 5x5 CV, incl. SD across 20 random permutations) and 6-arm factorial component ablation (incl. trivial baseline & Evo 2+LoF+epistasis without Boltz-2)", t4),
         ("Table_S5_Comparators", "Matched-denominator (n = 8,375) and full-cohort (n = 8,535) comparator benchmark (WHO v2 (+LoF), TB-Profiler v7.0.1 (WHO v3-based), AMR-Hunter)", t5),
         ("Table_S6_Novel_Strata", "CRyPTIC stratified rescue on non-WHO v2 (+LoF) isolates (n = 8,427) and non-TB-Profiler v7.0.1 (WHO v3-based) isolates (n = 8,238)", t6),

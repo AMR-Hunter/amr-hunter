@@ -132,7 +132,7 @@ def main() -> None:
     db_aa = db_mut.groupby(["gene", "aa_change"], as_index=False).agg(
         evo_delta=("evo_delta", "min"),
         boltz_plddt=("boltz_plddt", "min"),
-        boltz_aff=("boltz_affinity_pred_value", "min"),
+        boltz_aff=("boltz_affinity_pred_value", "max"),
     )
     db_lookup = {(r["gene"], r["aa_change"]): r for _, r in db_aa.iterrows()}
 
@@ -154,7 +154,7 @@ def main() -> None:
         b_p = float(rec["boltz_plddt"]) if pd.notna(rec["boltz_plddt"]) else np.nan
         b_d = float(np.clip(wt_plddt.get(r.gene, 0.90) - b_p, 0.0, 0.25) / 0.25) if not np.isnan(b_p) else 0.0
         aff_s = (
-            float(np.clip((wt_aff - float(rec["boltz_aff"])) / 0.25, 0.0, 1.0))
+            float(np.clip((float(rec["boltz_aff"]) - wt_aff) / 0.25, 0.0, 1.0))
             if (r.gene == "atpE" and pd.notna(rec["boltz_aff"]))
             else 0.0
         )

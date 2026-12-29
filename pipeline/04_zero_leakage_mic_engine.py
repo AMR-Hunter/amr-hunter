@@ -106,6 +106,7 @@ def run_cv_arm(
     splits: List[Tuple[np.ndarray, np.ndarray]],
     red_q: float = 0.990,
     yel_q: float = 0.960,
+    nonpos_col_idx: int | None = None,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     n = len(y_mic)
     oof_mic = np.zeros(n, dtype=float)
@@ -115,8 +116,16 @@ def run_cv_arm(
 
     for tr_idx, te_idx in splits:
         reg, grand_mean = fit_deconfounded_ridge(X[tr_idx], y_mic[tr_idx], sites[tr_idx], alphas)
-        tr_mic = np.clip(grand_mean + reg.predict(X[tr_idx]), MIC_MIN_LOG2, MIC_MAX_LOG2)
-        te_mic = np.clip(grand_mean + reg.predict(X[te_idx]), MIC_MIN_LOG2, MIC_MAX_LOG2)
+        # Active-set biology-prior non-positivity constraint (w_epi <= 0) prevents small-sample
+        # sign flip on the established Rv0678 x efflux re-sensitization term (e.g., site.05 holdout)
+        if nonpos_col_idx is not None and reg.coef_[nonpos_col_idx] > 0.0:
+            keep = [j for j in range(X.shape[1]) if j != nonpos_col_idx]
+            reg_c, grand_mean = fit_deconfounded_ridge(X[tr_idx][:, keep], y_mic[tr_idx], sites[tr_idx], alphas)
+            tr_mic = np.clip(grand_mean + reg_c.predict(X[tr_idx][:, keep]), MIC_MIN_LOG2, MIC_MAX_LOG2)
+            te_mic = np.clip(grand_mean + reg_c.predict(X[te_idx][:, keep]), MIC_MIN_LOG2, MIC_MAX_LOG2)
+        else:
+            tr_mic = np.clip(grand_mean + reg.predict(X[tr_idx]), MIC_MIN_LOG2, MIC_MAX_LOG2)
+            te_mic = np.clip(grand_mean + reg.predict(X[te_idx]), MIC_MIN_LOG2, MIC_MAX_LOG2)
         oof_mic[te_idx] = te_mic
         neg_tr = tr_mic[y_r[tr_idx] == 0]
         thr_red = float(np.quantile(neg_tr, red_q))
@@ -177,12 +186,15 @@ def main() -> None:
     rows: List[Dict[str, object]] = []
     pred_out = df[["unique_id", "site_id", "bdq_binary_phenotype", "bdq_mic", "log2_mic", "y_R"]].copy()
 
-    # 1. Repeated 5x5 CV
-    for arm_name, Xm in [("1_SingleGene_Prior", X_single), ("3_AMR_Hunter_PriorEpistasis", X_full)]:
+    # 1. Repeated 5x5 CV (enforce w_epi <= 0 biology-prior constraint on prior-epistasis arm)
+    for arm_name, Xm, np_idx in [
+        ("1_SingleGene_Prior", X_single, None),
+        ("3_AMR_Hunter_PriorEpistasis", X_full, X_full.shape[1] - 1),
+    ]:
         rep_res = []
         for rep in range(5):
             skf = StratifiedKFold(n_splits=5, shuffle=True, random_state=42 + rep)
-            oof = run_cv_arm(Xm, y_mic, y_r, sites_arr, list(skf.split(Xm, y_r)))
+            oof = run_cv_arm(Xm, y_mic, y_r, sites_arr, list(skf.split(Xm, y_r)), nonpos_col_idx=np_idx)
             rep_res.append(evaluate("Repeated_5x5_CV", arm_name, y_mic, y_r, elev_mask, *oof))
         avg = {"scheme": "Repeated_5x5_CV", "arm": arm_name}
         for k in rep_res[0]:
@@ -209,8 +221,11 @@ def main() -> None:
     # 2. Leave-One-Site-Out (LOSO)
     unique_sites = df["site_id"].unique()
     loso_splits = [(np.where(sites_arr != s)[0], np.where(sites_arr == s)[0]) for s in unique_sites]
-    for arm_name, Xm in [("1_SingleGene_Prior", X_single), ("3_AMR_Hunter_PriorEpistasis", X_full)]:
-        oof = run_cv_arm(Xm, y_mic, y_r, sites_arr, loso_splits)
+    for arm_name, Xm, np_idx in [
+        ("1_SingleGene_Prior", X_single, None),
+        ("3_AMR_Hunter_PriorEpistasis", X_full, X_full.shape[1] - 1),
+    ]:
+        oof = run_cv_arm(Xm, y_mic, y_r, sites_arr, loso_splits, nonpos_col_idx=np_idx)
         rows.append(evaluate("Leave_One_Site_Out", arm_name, y_mic, y_r, elev_mask, *oof))
         if arm_name == "3_AMR_Hunter_PriorEpistasis":
             pred_out["pred_log2_mic_loso"] = oof[0]
@@ -289,6 +304,8 @@ def main() -> None:
             "cryptic_train_mean": np.mean(X_full, axis=0),
             "ridge_alpha": float(reg_full.alpha_),
             "grand_mean_intercept": grand_mean,
+            "ridge_intercept": float(reg_full.intercept_),
+            "full13_effective_intercept": float(grand_mean + reg_full.intercept_),
             "full13_q99_cutoff": q99_full,
             "full13_q96_cutoff": q96_full,
             "marginalized_q99_cutoff": q99_marg,
@@ -296,7 +313,7 @@ def main() -> None:
         }
     ).sort_values("delta_log2_mic_per_unit", key=np.abs, ascending=False)
     w_df.to_csv(RES_DIR / "merged_zero_leakage_receipt_weights.csv", index=False)
-    print(f"\nFinalized 13-feature RidgeCV (alpha={reg_full.alpha_:.1f}, intercept={grand_mean:.4f})")
+    print(f"\nFinalized 13-feature RidgeCV (alpha={reg_full.alpha_:.1f}, grand_mean={grand_mean:.6f}, ridge_intercept={reg_full.intercept_:.6f}, effective_intercept={grand_mean + reg_full.intercept_:.6f})")
     print(f"Cutoffs — Full 13: q99={q99_full:.4f}, q96={q96_full:.4f} | Marginalized: q99={q99_marg:.4f}, q96={q96_marg:.4f}")
     print(w_df[["feature", "feature_group", "delta_log2_mic_per_unit", "std_coef", "cryptic_train_mean"]].to_string(index=False, float_format=lambda v: f"{v:.4f}"))
 
@@ -359,16 +376,16 @@ def main() -> None:
             "RY_recall_ElevMIC": rec_et,
         })
 
-    for cname, Xc in [
-        ("2_Canonical_LoF_Only", X_lof),
-        ("3_Boltz2_LoF_Only", X_blz),
-        ("4_Evo2_LoF_Only", X_evo),
-        ("5_Evo2_LoF_PriorEfflux_NoBoltz2", X_evo_no_blz_epi),
-        ("6_Full_Evo2_Boltz2_LoF_PriorEfflux", X_full),
+    for cname, Xc, np_idx in [
+        ("2_Canonical_LoF_Only", X_lof, None),
+        ("3_Boltz2_LoF_Only", X_blz, None),
+        ("4_Evo2_LoF_Only", X_evo, None),
+        ("5_Evo2_LoF_PriorEfflux_NoBoltz2", X_evo_no_blz_epi, X_evo_no_blz_epi.shape[1] - 1),
+        ("6_Full_Evo2_Boltz2_LoF_PriorEfflux", X_full, X_full.shape[1] - 1),
     ]:
-        oof_l = run_cv_arm(Xc, y_mic, y_r, sites_arr, loso_splits)
+        oof_l = run_cv_arm(Xc, y_mic, y_r, sites_arr, loso_splits, nonpos_col_idx=np_idx)
         comp_rows.append(evaluate("Leave_One_Site_Out", cname, y_mic, y_r, elev_mask, *oof_l))
-        oof_c = run_cv_arm(Xc, y_mic, y_r, sites_arr, splits0)
+        oof_c = run_cv_arm(Xc, y_mic, y_r, sites_arr, splits0, nonpos_col_idx=np_idx)
         comp_rows.append(evaluate("5Fold_CV", cname, y_mic, y_r, elev_mask, *oof_c))
 
     comp_df = pd.DataFrame(comp_rows).sort_values(["scheme", "arm"])
