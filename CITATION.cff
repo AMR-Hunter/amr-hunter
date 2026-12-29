@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "AMR-Hunter: Integrating Foundation Models and Epistasis for Quantitative Bedaquiline Resistance Prediction in Mycobacterium tuberculosis"
+title: "AMR-Hunter: Integrating Foundation Models and Epistasis for Quantitative Bedaquiline Resistance Stratification in Mycobacterium tuberculosis"
 message: "If you use AMR-Hunter or BDQ-SatDB in your research, please cite this repository and associated manuscript."
 type: software
 authors:
