@@ -2,7 +2,7 @@
 
 **Integrating Foundation Models and Epistasis for Quantitative Bedaquiline Resistance Prediction in *Mycobacterium tuberculosis***
 
-AMR-Hunter is an interpretable computational framework that combines phenotype-blind genomic and structural foundation models (**Evo 2** and **Boltz-2**) with site- and lineage-deconfounded epistasis modeling and quantitative minimum inhibitory concentration (MIC) prediction for bedaquiline (BDQ) resistance in *Mycobacterium tuberculosis*.
+AMR-Hunter is an interpretable computational framework that combines phenotype-blind genomic and structural foundation models (**Evo 2** and **Boltz-2**) with site- and lineage-deconfounded epistasis modeling and quantitative minimum inhibitory concentration (MIC) modeling for bedaquiline (BDQ) resistance in *Mycobacterium tuberculosis*.
 
 ## Repository Structure
 
@@ -24,7 +24,7 @@ amr-hunter/
 ├── data/
 │   ├── public/                # BDQ-SatDB (compressed SQLite), CRyPTIC & TB-Profiler v7 tables
 │   ├── external/              # Shenzhen (n = 99) & South Africa (n = 428) external validation tables
-│   └── priors/                # 2026 CRISPRi essential-gene interaction priors
+│   └── priors/                # CRISPRi-linked BDQ-susceptibility essential-gene priors
 └── results/
     ├── tables/                # Generated CSV tables (plus de-identified local WGS summaries)
     ├── figures/               # Publication-grade Figures 2–5 & Fig. S1 (PNG + PDF)
