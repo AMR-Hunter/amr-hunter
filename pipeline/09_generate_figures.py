@@ -23,9 +23,9 @@ import pandas as pd
 from scipy import stats
 from sklearn.metrics import average_precision_score, roc_auc_score
 
-ROOT = Path(__file__).resolve().parents[2]
-RES_DIR = ROOT / "3_分析结果与论文图表" / "3.2_最终数据表"
-FIG_DIR = ROOT / "3_分析结果与论文图表" / "3.1_论文主图"
+ROOT = Path(__file__).resolve().parents[1]
+RES_DIR = ROOT / "results" / "tables"
+FIG_DIR = ROOT / "results" / "figures"
 FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
@@ -97,8 +97,8 @@ def make_figure2() -> None:
     weights = pd.read_csv(RES_DIR / "merged_zero_leakage_receipt_weights.csv")
 
     fig, axes = plt.subplots(
-        1, 3, figsize=(17.6, 5.1), dpi=300,
-        gridspec_kw={"width_ratios": [1.0, 1.08, 1.02], "wspace": 0.56}
+        1, 3, figsize=(18.2, 5.5), dpi=300,
+        gridspec_kw={"width_ratios": [1.0, 1.08, 1.04], "wspace": 0.58}
     )
 
     # Panel A: Core Modeled BDQ-SatDB Space
@@ -121,8 +121,8 @@ def make_figure2() -> None:
     ax.set_xlabel(r"Core modeled variants ($\it{n}$ = 39,156)", fontsize=9.0)
     add_panel_label(ax, "A", "BDQ-SatDB core mutational space", x_offset=-0.16)
     ax.legend(fontsize=7.6, loc="lower right", frameon=True, facecolor="white", edgecolor="#e2e8f0")
-    ax.text(0.98, 0.25, r"$\star$ 100% Boltz-2 coverage", transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=7.5, color="#0f766e", fontweight="bold")
+    ax.text(0.98, 0.25, r"$\star$ 100% eligible missense Boltz-2", transform=ax.transAxes,
+            ha="right", va="bottom", fontsize=7.2, color="#0f766e", fontweight="bold")
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
@@ -140,14 +140,16 @@ def make_figure2() -> None:
             r = r.iloc[0]
             sel_items.append((lbl, float(r["delta_log2_mic"]), float(r["se"]), float(r["fdr_q"])))
 
-    for ga, gb, lbl in [
-        ("Rv0678", "mmpL5", "Rv0678 × mmpL5 (LoF)"),
-        ("Rv1979c", "mtrB:p.Met517Leu", "Rv1979c × mtrB Met517Leu"),
-        ("Rv0678", "mtrB:p.Met517Leu", "Rv0678 × mtrB Met517Leu"),
-        ("Rv0678", "mmpL5:p.Asp767Asn", "Rv0678 × mmpL5 Asp767Asn"),
-        ("mmpL5", "glpK", "mmpL5 × glpK (rare)"),
+    for mode_val, ga, gb, lbl in [
+        ("disruption_x_lof", "Rv0678", "mmpL5", "Rv0678 × mmpL5 (LoF)"),
+        ("bg_x_rare_carrier", "Rv1979c", "bg_mtrB_p_Met517Leu", "Rv1979c × mtrB Met517Leu"),
+        ("carrier_x_carrier", "mmpL5", "glpK", "mmpL5 × glpK (rare)"),
     ]:
-        r = epi_eff[(epi_eff["gene_a"] == ga) & (epi_eff["gene_b"] == gb)]
+        r = epi_eff[
+            (epi_eff["mode"] == mode_val)
+            & (epi_eff["gene_a"] == ga)
+            & (epi_eff["gene_b"] == gb)
+        ]
         if len(r):
             r = r.iloc[0]
             sel_items.append((lbl, float(r["epistasis_beta_mic"]), float(r["se"]), float(r["fdr_q"])))
@@ -155,43 +157,53 @@ def make_figure2() -> None:
     bdf = pd.DataFrame(sel_items, columns=["label", "beta", "se", "q"]).sort_values("beta")
     yb = np.arange(len(bdf))
     cols = ["#be123c" if v > 0 else "#0284c7" for v in bdf["beta"]]
-    ax.axvline(0, color="#64748b", lw=1.0, ls="--")
-    ax.errorbar(bdf["beta"], yb, xerr=1.96 * bdf["se"], fmt="none", ecolor="#334155", elinewidth=1.2, capsize=3)
+    ax.axvline(0, color="#64748b", lw=1.0, ls="--", zorder=1)
+    ax.errorbar(bdf["beta"], yb, xerr=1.96 * bdf["se"], fmt="none", ecolor="#334155", elinewidth=1.2, capsize=3, zorder=3)
     ax.scatter(bdf["beta"], yb, c=cols, s=56, zorder=4, edgecolors="white", linewidth=0.6)
     for idx, r in enumerate(bdf.itertuples()):
         q_str = fmt_sci_p(r.q)
         annot = rf"{r.beta:+.2f} ($\it{{q}} = {q_str}$)"
-        if r.beta >= 0:
-            ax.text(r.beta + 0.08, idx + 0.19, annot, ha="center", va="bottom", fontsize=7.2)
+        if 0 < r.beta < 0.9:
+            ax.text(r.beta + 0.05, idx + 0.21, annot, ha="left", va="bottom", fontsize=7.0,
+                    zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6, alpha=0.92))
+        elif -0.9 < r.beta < 0:
+            ax.text(r.beta - 0.05, idx + 0.21, annot, ha="right", va="bottom", fontsize=7.0,
+                    zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6, alpha=0.92))
         else:
-            ax.text(r.beta + 0.05, idx + 0.19, annot, ha="center", va="bottom", fontsize=7.2)
+            ax.text(r.beta, idx + 0.21, annot, ha="center", va="bottom", fontsize=7.0,
+                    zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=0.6, alpha=0.92))
     ax.set_yticks(yb)
-    ax.set_yticklabels([italicize_genes(l) for l in bdf["label"]], fontsize=8.4)
-    ax.set_xlim(-3.8, 2.5)
-    ax.set_ylim(-0.6, len(bdf) - 0.15)
+    ax.set_yticklabels([italicize_genes(l) for l in bdf["label"]], fontsize=8.3)
+    ax.set_xlim(-3.75, 2.75)
+    ax.set_ylim(-0.6, len(bdf) - 0.1)
     ax.set_xlabel(r"Deconfounded $\Delta\log_2(\mathrm{MIC})$ (±95% CI)", fontsize=9.0)
     add_panel_label(ax, "B", "Deconfounded main and epistatic effects", x_offset=-0.28)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    # Panel C: Additive Feature Weights (Zero-Leakage RidgeCV)
+    # Panel C: Additive Feature Weights (RidgeCV, top 13 by |delta_log2_mic_per_unit|)
     ax = axes[2]
-    top_w = weights.head(10).sort_values("delta_log2_mic_per_unit")
+    top_w = (
+        weights.reindex(weights["delta_log2_mic_per_unit"].abs().sort_values(ascending=False).index)
+        .head(13)
+        .sort_values("delta_log2_mic_per_unit")
+    )
     yc = np.arange(len(top_w))
     w_cols = ["#be123c" if v > 0 else "#0f766e" for v in top_w["delta_log2_mic_per_unit"]]
     ax.axvline(0, color="#64748b", lw=1.0, ls="--")
-    ax.barh(yc, top_w["delta_log2_mic_per_unit"], color=w_cols, height=0.62)
+    ax.barh(yc, top_w["delta_log2_mic_per_unit"], color=w_cols, height=0.64)
     for idx, r in enumerate(top_w.itertuples()):
         v = r.delta_log2_mic_per_unit
         ha = "left" if v >= 0 else "right"
-        dx = 0.08 if v >= 0 else -0.08
-        ax.text(v + dx, idx, f"{v:+.2f}", va="center", ha=ha, fontsize=7.8, fontweight="bold")
+        dx = 0.09 if v >= 0 else -0.09
+        ax.text(v + dx, idx, f"{v:+.2f}", va="center", ha=ha, fontsize=7.5, fontweight="bold")
 
     def _clean_feat(f: str) -> str:
         s = (
-            f.replace("epi_Rv0678_x_efflux_collapse", "EPI: Rv0678 × efflux LoF")
+            f.replace("epi_Rv0678_x_efflux_collapse", "EPI: Rv0678 × efflux disruption")
              .replace("epi_Rv1979c_x_mtrB517", "EPI: Rv1979c × mtrB Met517Leu")
              .replace("epi_", "EPI: ")
+             .replace("atpE_aff_or_dis", "atpE disruption / affinity")
              .replace("_rare_disruption", " disruption")
              .replace("_rare_present", " rare")
              .replace("Rv0678_reg", "Rv0678 regulatory")
@@ -201,10 +213,10 @@ def make_figure2() -> None:
         return italicize_genes(s)
 
     ax.set_yticks(yc)
-    ax.set_yticklabels([_clean_feat(f) for f in top_w["feature"]], fontsize=8.2)
-    ax.set_xlim(-2.65, 2.45)
+    ax.set_yticklabels([_clean_feat(f) for f in top_w["feature"]], fontsize=7.9)
+    ax.set_xlim(-2.85, 3.25)
     ax.set_xlabel(r"Additive $\Delta\log_2(\mathrm{MIC})$ weight per unit", fontsize=9.0)
-    add_panel_label(ax, "C", "Additive feature weights (RidgeCV)", x_offset=-0.30)
+    add_panel_label(ax, "C", "Additive feature weights (RidgeCV)", x_offset=-0.32)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
@@ -225,10 +237,10 @@ def make_figure3() -> None:
     loso = bench[bench["scheme"] == "Leave_One_Site_Out"].sort_values("arm")
     x = np.arange(len(loso))
     w = 0.25
-    lbls = ["Single-gene\nEvo 2 + Boltz-2", "Single-gene +\nrandom graph (20×)", "AMR-Hunter\n(dual epistasis)"]
+    lbls = ["Single-gene\nEvo 2 + Boltz-2", "Random-permutation\ncontrols (20×)", "AMR-Hunter\n(full epistasis)"]
     b1 = ax.bar(x - w, 100 * loso["elevated_auroc"], w, label="Elevated-MIC AUROC (×100)", color="#0f766e")
-    b2 = ax.bar(x, 100 * loso["RY_recall_R"], w, label="High-conf. R + Gray-zone recall (true R)", color="#be123c")
-    b3 = ax.bar(x + w, 100 * loso["RY_recall_ElevMIC"], w, label="High-conf. R + Gray-zone recall (MIC ≥ 0.25)", color="#d97706")
+    b2 = ax.bar(x, 100 * loso["RY_recall_R"], w, label="R and Gray-zone sensitivity (true R)", color="#be123c")
+    b3 = ax.bar(x + w, 100 * loso["RY_recall_ElevMIC"], w, label="R and Gray-zone recall (MIC ≥ 0.25)", color="#d97706")
     for bars in (b1, b2, b3):
         for bar in bars:
             h = bar.get_height()
@@ -246,10 +258,10 @@ def make_figure3() -> None:
     ax = axes[0, 1]
     m8 = comp[comp["cohort"] == "Matched_n8375"].copy()
     order = [
-        ("WHO_v2_Plus_Generic_LoF", "WHO v2\n+ LoF", "#64748b"),
-        ("TB_Profiler_v7.0.1_who_v3", "TB-Profiler v7.0\n(tbdb / WHO v3)", "#1d4ed8"),
-        ("AMR_Hunter_ZeroLeak_LOSO_RED", "AMR-Hunter\nHigh-conf. R", "#dc2626"),
-        ("AMR_Hunter_ZeroLeak_LOSO_RED_YELLOW", "AMR-Hunter\nR + Gray-zone", "#f59e0b"),
+        ("WHO_v2_Plus_Generic_LoF", "WHO v2\n(+LoF)", "#64748b"),
+        ("TB_Profiler_v7.0.1_who_v3", "TB-Profiler v7.0.1\n(WHO v3-based)", "#1d4ed8"),
+        ("AMR_Hunter_ZeroLeak_LOSO_RED", "AMR-Hunter\nHigh-confidence R", "#dc2626"),
+        ("AMR_Hunter_ZeroLeak_LOSO_RED_YELLOW", "AMR-Hunter\nR and Gray-zone", "#f59e0b"),
     ]
     xb = np.arange(len(order))
     sens, lo_err, hi_err, specs, cols_b, xlbl = [], [], [], [], [], []
@@ -268,7 +280,7 @@ def make_figure3() -> None:
         ax.text(bar.get_x() + bar.get_width() / 2, s + hi_err[idx] + 1.8, f"{s:.1f}%\n(Spec {sp:.1f}%)",
                 ha="center", va="bottom", fontsize=7.3, fontweight="bold")
     ax.plot([0, 0, 3, 3], [71, 74, 74, 71], color="#0f172a", lw=1.0)
-    ax.text(1.5, 75.2, r"McNemar $\it{p} = 7.6 \times 10^{-6}$ (vs. WHO v2 + LoF)",
+    ax.text(1.5, 75.2, r"McNemar $\it{p} = 7.6 \times 10^{-6}$ vs. WHO v2 (+LoF)",
             ha="center", va="bottom", fontsize=7.8, fontweight="bold")
     ax.set_xticks(xb)
     ax.set_xticklabels(xlbl, fontsize=8.0)
@@ -287,10 +299,10 @@ def make_figure3() -> None:
         "MIC ≥ 2.0 µg/mL\n" + r"($\it{n}$ = 11)",
     ]
     methods_c = [
-        ("WHO_v2_Plus_LoF", "WHO v2 + LoF", "#64748b"),
-        ("TB_Profiler_v7.0.1_who_v3", "TB-Profiler v7.0.1 (tbdb/WHO v3)", "#1d4ed8"),
-        ("AMR_Hunter_ZeroLeak_RED", "AMR-Hunter High-conf. R (q99)", "#dc2626"),
-        ("AMR_Hunter_ZeroLeak_RY", "AMR-Hunter R + Gray-zone (q96)", "#f59e0b"),
+        ("WHO_v2_Plus_LoF", "WHO v2 (+LoF)", "#64748b"),
+        ("TB_Profiler_v7.0.1_who_v3", "TB-Profiler v7.0.1 (WHO v3-based)", "#1d4ed8"),
+        ("AMR_Hunter_ZeroLeak_RED", "AMR-Hunter High-confidence R (q99)", "#dc2626"),
+        ("AMR_Hunter_ZeroLeak_RY", "AMR-Hunter R and Gray-zone (q96)", "#f59e0b"),
     ]
     xc = np.arange(len(strata))
     wc = 0.19
@@ -302,7 +314,7 @@ def make_figure3() -> None:
             ax.text(bar.get_x() + bar.get_width() / 2, v + 1.2, f"{v:.0f}%", ha="center", va="bottom", fontsize=7.4, fontweight="bold")
     ax.set_xticks(xc)
     ax.set_xticklabels(st_lbl, fontsize=8.8)
-    ax.set_ylim(0, 84)
+    ax.set_ylim(0, 90)
     ax.set_ylabel("Sensitivity within MIC stratum (%)", fontsize=9.2)
     add_panel_label(ax, "C", "Sensitivity across resistant MIC strata", x_offset=-0.12)
     ax.legend(fontsize=7.6, loc="upper right", frameon=False)
@@ -333,10 +345,12 @@ def make_figure3() -> None:
     ax.bar(xd, g_v, bottom=np.array(r_v) + np.array(y_v), color="#10b981", alpha=0.80, label="Predicted S")
     for i in range(len(tiers)):
         tot = r_v[i] + y_v[i]
-        ax.text(i, min(tot + 2.5, 86), f"R + Gray:\n{tot:.1f}%", ha="center", va="bottom",
-                fontsize=8.0, fontweight="bold", color="#7c2d12")
+        ax.text(i, min(tot + 2.5, 86), f"Flagged:\n{tot:.1f}%", ha="center", va="bottom",
+                fontsize=7.9, fontweight="bold", color="#0f172a",
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.6, alpha=0.82))
     ax.set_xticks(xd)
     ax.set_xticklabels(tlbl, fontsize=8.4)
+    ax.set_xlabel("Measured BDQ MIC stratum (µg/mL)", fontsize=9.0, labelpad=6)
     ax.set_ylim(0, 124)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_ylabel("Isolate proportion (%)", fontsize=9.2)
@@ -369,7 +383,7 @@ def make_figure4() -> None:
         "GREEN_Susceptible": "#10b981",
     }
     for tl, prefix in [
-        ("RED_Confirmed_R", "High-conf. R"),
+        ("RED_Confirmed_R", "High-confidence R"),
         ("YELLOW_GrayZone_Alert", "Gray-zone alert"),
         ("GREEN_Susceptible", "Predicted S"),
     ]:
@@ -383,7 +397,7 @@ def make_figure4() -> None:
     ax.axvline(np.log2(0.18), color="#475569", ls=":", lw=1.1, label="Clinical CC (0.125/0.25 µg/mL)")
     ax.axhline(-4.1075, color="#dc2626", ls="--", lw=1.0, alpha=0.8)
     ax.axhline(-4.7747, color="#d97706", ls="--", lw=1.0, alpha=0.8)
-    ax.text(-6.95, -4.02, "CRyPTIC q99 (High-conf. R)", fontsize=7.5, color="#b91c1c", fontweight="bold")
+    ax.text(-6.95, -4.02, "CRyPTIC q99 (High-confidence R)", fontsize=7.5, color="#b91c1c", fontweight="bold")
     ax.text(-6.95, -4.69, "CRyPTIC q96 (Gray-zone)", fontsize=7.5, color="#b45309", fontweight="bold")
     r_p, p_p = stats.pearsonr(sz["pred_log2_mic"], sz["log2_mic"])
     r_s, p_s = stats.spearmanr(sz["pred_log2_mic"], sz["log2_mic"])
@@ -402,7 +416,7 @@ def make_figure4() -> None:
     ax.set_ylim(-5.65, -1.95)
     ax.set_xlabel(r"Observed BDQ $\log_2(\mathrm{MIC})$ (µg/mL)", fontsize=9.2)
     ax.set_ylabel(r"Predicted $\log_2(\mathrm{MIC})$", fontsize=9.2)
-    add_panel_label(ax, "A", r"Shenzhen quantitative MIC prediction ($\it{n}$ = 99)", x_offset=-0.12)
+    add_panel_label(ax, "A", r"Shenzhen quantitative MIC modeling ($\it{n}$ = 99)", x_offset=-0.12)
     ax.legend(fontsize=7.5, loc="lower right", frameon=True, facecolor="white", edgecolor="#e2e8f0", framealpha=0.95)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -413,9 +427,9 @@ def make_figure4() -> None:
     w = 0.23
     m_order = [
         ("WHO_Catalogue_v2", "WHO v2", "#94a3b8"),
-        ("TB_Profiler_v7_tbdb_WHOv3", "TB-Profiler v7 (tbdb/WHO v3)", "#1d4ed8"),
-        ("AMR_Hunter_Locked_RED_q99", "AMR-Hunter High-conf. R (q99)", "#dc2626"),
-        ("AMR_Hunter_Locked_RY_q96", "AMR-Hunter R + Gray-zone (q96)", "#f59e0b"),
+        ("TB_Profiler_v7_tbdb_WHOv3", "TB-Profiler v7.0.1 (WHO v3-based)", "#1d4ed8"),
+        ("AMR_Hunter_Locked_RED_q99", "AMR-Hunter High-confidence R (q99)", "#dc2626"),
+        ("AMR_Hunter_Locked_RY_q96", "AMR-Hunter R and Gray-zone (q96)", "#f59e0b"),
     ]
     for j, (mk, ml, mc) in enumerate(m_order):
         r = sm[sm["Method"] == mk].iloc[0]
@@ -427,8 +441,8 @@ def make_figure4() -> None:
             ax.text(bar.get_x() + bar.get_width() / 2, v + y_pad, f"{lbl_v}%",
                     ha="center", va="bottom", fontsize=7.0, fontweight="bold")
     ax.plot([-1.5 * w, -1.5 * w, 1.5 * w, 1.5 * w], [76, 80, 80, 76], color="#0f172a", lw=1.0)
-    ax.text(0.0, 81.5, r"2.0× WHO v2 ($\it{p}$ = 0.039)" + "\n1.8× TB-Profiler v7",
-            ha="center", va="bottom", fontsize=7.5, fontweight="bold", color="#b91c1c")
+    ax.text(0.0, 81.5, r"2.0× WHO v2 ($\it{p}$ = 0.039)" + "\n" + r"1.8× TB-Profiler v7.0.1 ($\it{p}$ = 0.070)",
+            ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#b91c1c")
     ax.set_xticks(x)
     ax.set_xticklabels([
         "Sensitivity\n" + r"($\it{n}$ = 24 R)",
@@ -436,11 +450,11 @@ def make_figure4() -> None:
         "PPV",
     ], fontsize=8.8)
     ax.set_xlim(-0.68, 3.32)
-    ax.set_ylim(0, 118)
+    ax.set_ylim(0, 134)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_ylabel("Percentage (%)", fontsize=9.2)
     add_panel_label(ax, "B", r"Shenzhen blind validation ($\it{n}$ = 99)", x_offset=-0.12)
-    ax.legend(fontsize=7.3, loc="lower left", frameon=True, facecolor="white", edgecolor="#e2e8f0", framealpha=0.95)
+    ax.legend(fontsize=7.2, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.02))
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
@@ -455,8 +469,8 @@ def make_figure4() -> None:
             ax.text(bar.get_x() + bar.get_width() / 2, v + y_pad, f"{v:.1f}%",
                     ha="center", va="bottom", fontsize=7.0, fontweight="bold")
     ax.plot([-1.5 * w, -1.5 * w, 1.5 * w, 1.5 * w], [100, 103.5, 103.5, 100], color="#0f172a", lw=1.0)
-    ax.text(0.0, 105.0, r"vs. WHO v2: $\it{p}$ = 0.0023" + "\n" + r"vs. TB-Profiler v7: $\it{p}$ = 0.013",
-            ha="center", va="bottom", fontsize=7.4, fontweight="bold", color="#b91c1c")
+    ax.text(0.0, 105.0, r"vs. WHO v2: $\it{p}$ = 0.0023" + "\n" + r"vs. TB-Profiler v7.0.1: $\it{p}$ = 0.013",
+            ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#b91c1c")
     ax.set_xticks(x)
     ax.set_xticklabels([
         "Sensitivity\n" + r"($\it{n}$ = 88 R)",
@@ -464,11 +478,11 @@ def make_figure4() -> None:
         "PPV",
     ], fontsize=8.8)
     ax.set_xlim(-0.68, 3.32)
-    ax.set_ylim(0, 122)
+    ax.set_ylim(0, 140)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_ylabel("Percentage (%)", fontsize=9.2)
     add_panel_label(ax, "C", rf"South Africa blind validation ($\it{{n}}$ = 428; AUROC = {sa_auc:.3f})", x_offset=-0.12)
-    ax.legend(fontsize=7.3, loc="lower left", frameon=True, facecolor="white", edgecolor="#e2e8f0", framealpha=0.95)
+    ax.legend(fontsize=7.2, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.02))
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
@@ -494,7 +508,7 @@ def make_figure4() -> None:
     ]
     ax.barh(yd, sa_grp["n_iso"], color=colors_d, height=0.68)
     for idx, r in enumerate(sa_grp.itertuples()):
-        tag = "High-conf. R" if r.n_red > 0 else ("Gray-zone" if r.n_ry > 0 else "Missed")
+        tag = "High-confidence R" if r.n_red > 0 else ("Gray-zone" if r.n_ry > 0 else "Missed")
         v3_tag = " [v7+]" if r.n_v3 > 0 else ""
         ax.text(r.n_iso + 0.08, idx, f"{int(r.n_iso)} ({tag}{v3_tag})", va="center", fontsize=7.2)
     ax.set_yticks(yd)
@@ -503,7 +517,7 @@ def make_figure4() -> None:
         for m in sa_grp["bdq_mut"]
     ]
     ax.set_yticklabels(clean_muts, fontsize=7.6)
-    ax.set_xlim(0, 4.9)
+    ax.set_xlim(0, 5.25)
     ax.set_xlabel(r"Non-WHO v2 BDQ-R isolates ($\it{n}$ = 21; 15/21 recovered)", fontsize=9.0)
     add_panel_label(ax, "D", r"South Africa non-WHO v2 resistant variants ($\it{n}$ = 21)", x_offset=-0.26)
     ax.spines["top"].set_visible(False)
@@ -548,7 +562,7 @@ def make_figure5() -> None:
     # Clean color legend
     from matplotlib.patches import Patch
     handles = [
-        Patch(facecolor="#0f766e", label="2026 CRISPRi targets"),
+        Patch(facecolor="#0f766e", label="CRISPRi BDQ-linked targets"),
         Patch(facecolor="#2563eb", label="BDQ core loci"),
         Patch(facecolor="#7c3aed", label=rf"DLM/CFZ control ({it_gene('fbiC')})"),
     ]
@@ -598,7 +612,7 @@ def make_figure5() -> None:
     ax = axes[2]
     vc = loc_tl["traffic_light"].value_counts()
     cats = ["GREEN_Susceptible", "YELLOW_GrayZone_Alert", "RED_Confirmed_R"]
-    clbl = ["Predicted S", "Gray-zone alert\n(q96)", "High-conf. R\n(q99)"]
+    clbl = ["Predicted S", "Gray-zone alert\n(q96)", "High-confidence R\n(q99)"]
     vals = [int(vc.get(c, 0)) for c in cats]
     pcts = [100.0 * v / len(loc_tl) for v in vals]
     bars = ax.bar(clbl, pcts, color=["#10b981", "#f59e0b", "#dc2626"], width=0.52)
@@ -683,7 +697,7 @@ def make_figure_s1_flow() -> None:
         rf"• 36,990 CDS SNVs (10 loci) + 2,166 {it_gene('Rv0678')} reg." + "\n"
         + "• 100% Evo 2 (7B) sequence-constraint scored\n"
         + "• 9,580 CDS Boltz-2 structures predicted\n"
-        + rf"  (100% in {it_gene('atpE')}, {it_gene('Rv0678')}, {it_gene('pepQ')})",
+        + rf"  (100% eligible missense in {it_gene('atpE')}, {it_gene('Rv0678')}, {it_gene('pepQ')})",
         fc="#ffffff", ec="#0f766e", title_c="#0f766e", lw=1.8
     )
     _flow_box(
@@ -711,7 +725,7 @@ def make_figure_s1_flow() -> None:
         "Within-Fold 5×5 CV & LOSO Protocol",
         "Fitted strictly inside training folds:\n"
         + "• Site centering, RidgeCV weight estimation\n"
-        + "• Negative-class q99 (High-conf. R) & q96 (Gray-zone)",
+        + "• Negative-class q99 (High-confidence R) & q96 (Gray-zone)",
         ec="#2563eb", title_c="#1e40af"
     )
     _flow_box(
@@ -730,8 +744,8 @@ def make_figure_s1_flow() -> None:
     )
     _flow_box(
         ax, 0.365, 0.055, 0.275, 0.125,
-        "Non-WHO v3 / TB-Profiler v7 (n = 8,238)",
-        "Excluded 137 TB-Profiler v7 R calls (from n = 8,375)\n"
+        "Non-TB-Profiler v7.0.1 Stratified (n = 8,238)",
+        "Excluded 137 TB-Profiler v7.0.1 R calls (from n = 8,375)\n"
         + "Evaluates 38 residual R (LOSO AUROC = 0.733)",
         ec="#2563eb", title_c="#1e40af"
     )
@@ -746,7 +760,7 @@ def make_figure_s1_flow() -> None:
         "External 1: Shenzhen, China (n = 99)",
         "MDR/RR-TB (Li et al., 2026; 24 R / 75 S; 89.9% L2)\n"
         + r"MIC $\it{r}$ = 0.645, AUROC = 0.796 (Direct validation)" + "\n"
-        + "AMR-Hunter R+Gray: 66.7% @ 98.7% Spec (2.0× WHO v2)",
+        + "AMR-Hunter R & Gray: 66.7% @ 98.7% Spec (2.0× WHO v2)",
         fc="#ffffff", ec="#c2410c", title_c="#9a3412", lw=1.7
     )
     _flow_box(
@@ -754,8 +768,8 @@ def make_figure_s1_flow() -> None:
         "External 2: South Africa (n = 428)",
         "KwaZulu-Natal (Ngema 2026; PRJNA1257273)\n"
         + "88 R / 340 S | AUROC = 0.938 (Direct validation)\n"
-        + "AMR-Hunter R+Gray: 93.2% @ 98.5% Spec\n"
-        + r"(vs. WHO v2 $\it{p}$=0.002; vs. TB-Prof v7 $\it{p}$=0.013)",
+        + "AMR-Hunter R & Gray: 93.2% @ 98.5% Spec\n"
+        + r"(vs. WHO v2 $\it{p}$=0.002; vs. TB-Profiler v7.0.1 $\it{p}$=0.013)",
         fc="#fffbeb", ec="#d97706", title_c="#92400e", lw=1.7
     )
     _flow_box(
@@ -774,7 +788,7 @@ def make_figure_s1_flow() -> None:
     )
     _flow_box(
         ax, 0.705, 0.055, 0.260, 0.110,
-        "2026 CRISPRi Essential Target Screen",
+        "CRISPRi-Linked BDQ Target Screen",
         rf"Rare variation in {it_gene('pks13')}, {it_gene('mmpL3')}, {it_gene('ndhA')}, {it_gene('kasA')}" + "\n"
         + "Prioritized for prospective MIC & surveillance",
         fc="#ffffff", ec="#ea580c", title_c="#9a3412"
