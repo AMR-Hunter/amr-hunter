@@ -287,7 +287,11 @@ def make_figure3() -> None:
         ax.text(bar.get_x() + bar.get_width() / 2, s + hi_err[idx] + 1.8, f"{s:.1f}%\n(Spec {sp:.1f}%)",
                 ha="center", va="bottom", fontsize=7.3, fontweight="bold")
     ax.plot([0, 0, 3, 3], [67, 70, 70, 67], color="#0f172a", lw=1.0)
-    ax.text(1.5, 71.2, r"McNemar $\it{p}$ = 0.0018 vs. WHO v2 (+LoF) | $\it{p}$ = 0.61 vs. v7.0.1",
+    mcn = pd.read_csv(RES_DIR / "merged_fair_comparator_mcnemar.csv")
+    p_who = float(mcn[(mcn["Method_A"] == "AMR_RY") & (mcn["Method_B"] == "WHO_v2_LoF")]["McNemar_Sens_p"].iloc[0])
+    p_v7 = float(mcn[(mcn["Method_A"] == "AMR_RY") & (mcn["Method_B"] == "TB_Profiler_v7.0_WHOv3")]["McNemar_Sens_p"].iloc[0])
+    p_who_str = f"{p_who:.5f}" if p_who < 0.001 else f"{p_who:.4f}"
+    ax.text(1.5, 71.2, rf"McNemar $\it{{p}}$ = {p_who_str} vs. WHO v2 (+LoF) | $\it{{p}}$ = {p_v7:.2f} vs. v7.0.1",
             ha="center", va="bottom", fontsize=7.3, fontweight="bold")
     ax.set_xticks(xb)
     ax.set_xticklabels(xlbl, fontsize=8.0)
