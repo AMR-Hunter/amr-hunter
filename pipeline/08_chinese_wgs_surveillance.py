@@ -1,12 +1,10 @@
-"""Step 08: Clean 13-Feature Shenzhen Routine Clinical WGS Surveillance (n = 1,170).
+"""Step 08: Unified 6-Feature Pure-Genetic Shenzhen Routine Clinical WGS Surveillance (n = 1,170).
 
-Key methodological fixes:
-  - Uses the EXACT unified 13-feature CRyPTIC prior-epistasis RidgeCV model (zero retraining).
-  - Restricts rare coding variant screening strictly to the 10 BDQ-associated loci,
-    explicitly excluding ALL 7 CRyPTIC common lineage polymorphisms AND intergenic records.
-  - Removes the confounded 20-subclade CMH co-mutation screen and mislabeled fbiC control.
-  - Exports a clean de-identified table of ALL flagged isolates (High_confidence_R &
-    Gray_zone_alert) with exact driving genes and rare coding mutations.
+Round-3 fixes:
+  - Uses the EXACT identical unified 6-feature pure-genetic FWL model & q99.0/q98.0 cutoffs
+    from Table S3 (ZERO lineage covariates at inference, ZERO Beijing/L2 baseline shift!).
+  - Exports ALL flagged isolates (High_confidence_R & Gray_zone_alert) AND ALL 13 rare
+    Rv0678 coding carriers (including Predicted_S carriers with exact AA change & Evo 2 score).
 """
 from __future__ import annotations
 
@@ -15,13 +13,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import RidgeCV
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 INT_DIR = ROOT / "data" / "internal_restricted"
 RES_DIR = ROOT / "results" / "tables"
 DB_PATH = ROOT / "data" / "public" / "amr_hunter_db_final.db"
-CRYP_PATH = RES_DIR / "cryptic_gene_burden_matrix.csv"
+ESM2_PATH = ROOT / "data" / "public" / "esm2_bdq_satdb_scores.csv"
+WEIGHTS_PATH = RES_DIR / "merged_zero_leakage_receipt_weights.csv"
 
 MIC_MIN_LOG2 = float(np.log2(0.008))
 MIC_MAX_LOG2 = float(np.log2(4.0))
@@ -69,7 +67,6 @@ def main() -> None:
     n_iso = len(qc)
     clean_ids = set(qc["anon_id"])
     l2_ids = set(qc.loc[qc["lineage"].astype(str).str.startswith("L2"), "anon_id"])
-    l4_ids = set(qc.loc[qc["lineage"].astype(str).str.startswith("L4"), "anon_id"])
 
     df_all = pd.read_csv(INT_DIR / "internal_wgs_functional_variants_deidentified.csv.gz", low_memory=False)
     df = df_all[(df_all["anon_id"].isin(clean_ids)) & (df_all["symbol"].isin(BDQ_10_LOCI.keys()))].copy()
@@ -89,7 +86,7 @@ def main() -> None:
     df["is_bg"] = [1 if (g, a) in BG_SET else 0 for g, a in zip(df["gene"], df["aa1"])]
     df["is_rare"] = ((df["af"] < 0.05) & (df["is_bg"] == 0)).astype(int)
 
-    # Clean 10-locus rare coding variant prevalence summary (NO lineage SNPs, NO intergenic, NO fbiC)
+    # Clean 10-locus rare coding variant prevalence summary
     panel_rows = []
     for rv, gname in BDQ_10_LOCI.items():
         sub = df[df["symbol"] == rv]
@@ -111,168 +108,156 @@ def main() -> None:
     print("=== CLEAN 10-LOCUS RARE CODING PREVALENCE (n=1,170; lineage SNPs & intergenic excluded) ===")
     print(panel_df.to_string(index=False, float_format=lambda v: f"{v:.2f}"))
 
-    # Load deduplicated BDQ-SatDB scores (with corrected atpE affinity sign)
+    # Load Dual-LM (Evo 2 /15 + phenotype-blind p99-scaled ESM-2 3B) scores from BDQ-SatDB
     conn = sqlite3.connect(DB_PATH)
     db_mut = pd.read_sql(
         """
-        SELECT g.name AS gene, m.aa_change, m.evo_delta, m.boltz_plddt, m.boltz_affinity_pred_value
+        SELECT g.name AS gene, m.aa_change, m.evo_delta
         FROM mutations m JOIN genes g ON m.gene_id = g.id
         WHERE m.aa_change IS NOT NULL AND m.aa_change != ''
         """,
         conn,
     )
     conn.close()
-    wt_plddt = (
-        db_mut[(db_mut["evo_delta"].abs() <= 0.5) & db_mut["boltz_plddt"].notna()]
-        .groupby("gene")["boltz_plddt"].median().to_dict()
-    )
-    wt_aff = float(
-        db_mut[(db_mut["gene"] == "atpE") & (db_mut["evo_delta"].abs() <= 0.5)]["boltz_affinity_pred_value"].median()
-    )
-    db_aa = db_mut.groupby(["gene", "aa_change"], as_index=False).agg(
-        evo_delta=("evo_delta", "min"),
-        boltz_plddt=("boltz_plddt", "min"),
-        boltz_aff=("boltz_affinity_pred_value", "max"),
-    )
-    db_lookup = {(r["gene"], r["aa_change"]): r for _, r in db_aa.iterrows()}
+    db_aa = db_mut.groupby(["gene", "aa_change"], as_index=False).agg(evo_delta=("evo_delta", "min"))
+    db_lookup = {(r["gene"], r["aa_change"]): float(r["evo_delta"]) for _, r in db_aa.iterrows() if pd.notna(r["evo_delta"])}
+    esm_df = pd.read_csv(ESM2_PATH)
+    esm_p99_3b = float(np.quantile(np.clip(-esm_df["esm2_3b_llr"].dropna().values, 0.0, None), 0.99))
+    esm_lookup = {
+        (str(r.gene), str(r.aa_change)): float(np.clip(-float(r.esm2_3b_llr), 0.0, esm_p99_3b) / esm_p99_3b)
+        for r in esm_df.itertuples(index=False) if pd.notna(r.esm2_3b_llr)
+    }
 
-    # Score rare coding variants
+    # Score rare coding variants (Dual-LM + non-essential LoF; pepQ LoF-only; essential atpE missense-only)
     dis_vals = []
+    evo_raw_vals = []
+    unmod_vals = []
     for r in df.itertuples():
         if r.is_rare == 0:
             dis_vals.append(0.0)
+            evo_raw_vals.append(np.nan)
+            unmod_vals.append(0)
             continue
-        if r.is_lof == 1:
+        if r.is_lof == 1 and r.gene != "atpE":
             dis_vals.append(1.0)
+            evo_raw_vals.append(np.nan)
+            unmod_vals.append(0)
             continue
-        rec = db_lookup.get((r.gene, r.aa1))
-        if rec is None:
+        if r.is_lof == 1 and r.gene == "atpE":
             dis_vals.append(0.0)
+            evo_raw_vals.append(np.nan)
+            unmod_vals.append(1)
             continue
-        evo_v = float(rec["evo_delta"]) if pd.notna(rec["evo_delta"]) else 0.0
-        evo_d = float(np.clip(-evo_v, 0.0, 15.0) / 15.0)
-        b_p = float(rec["boltz_plddt"]) if pd.notna(rec["boltz_plddt"]) else np.nan
-        b_d = float(np.clip(wt_plddt.get(r.gene, 0.90) - b_p, 0.0, 0.25) / 0.25) if not np.isnan(b_p) else 0.0
-        aff_s = (
-            float(np.clip((float(rec["boltz_aff"]) - wt_aff) / 0.25, 0.0, 1.0))
-            if (r.gene == "atpE" and pd.notna(rec["boltz_aff"]))
-            else 0.0
-        )
-        dis_vals.append(float(np.clip(max(evo_d, b_d, aff_s), 0.0, 1.0)))
+        if r.gene == "pepQ":
+            # Clinical-safety rule: pepQ missense excluded (0.0); only canonical LoF scores 1.0
+            dis_vals.append(0.0)
+            evo_raw_vals.append(db_lookup.get((r.gene, r.aa1), np.nan))
+            unmod_vals.append(0)
+            continue
+        ev = db_lookup.get((r.gene, r.aa1))
+        es = esm_lookup.get((r.gene, r.aa1))
+        if ev is not None and es is not None:
+            dis_vals.append(0.5 * (float(np.clip(-ev, 0.0, 15.0) / 15.0) + es))
+            evo_raw_vals.append(ev)
+            unmod_vals.append(0)
+        elif ev is not None:
+            dis_vals.append(float(np.clip(-ev, 0.0, 15.0) / 15.0))
+            evo_raw_vals.append(ev)
+            unmod_vals.append(0)
+        elif es is not None:
+            dis_vals.append(es)
+            evo_raw_vals.append(np.nan)
+            unmod_vals.append(0)
+        else:
+            dis_vals.append(0.0)
+            evo_raw_vals.append(np.nan)
+            unmod_vals.append(1 if r.gene in ("Rv0678", "atpE", "mmpL5", "mmpS5") else 0)
     df["disruption"] = dis_vals
+    df["evo_delta"] = evo_raw_vals
+    df["is_unmodeled"] = unmod_vals
 
-    # Aggregate per isolate for exact unified 13-feature model
+    # Aggregate 5 core/efflux genes + prior epistasis
     iso = qc[["anon_id", "lineage"]].copy()
-    for g in ["Rv0678", "atpE", "pepQ", "mmpL5", "mmpS5", "Rv1979c", "glpK"]:
+    for g in ["Rv0678", "atpE", "pepQ", "mmpL5", "mmpS5"]:
         sub = df[(df["gene"] == g) & (df["is_rare"] == 1)]
         dmax = sub.groupby("anon_id")["disruption"].max()
-        pres = sub.groupby("anon_id").size().gt(0).astype(float)
-        if g == "atpE":
-            iso["atpE_aff_or_dis"] = iso["anon_id"].map(dmax).fillna(0.0)
-        elif g in ("Rv1979c", "glpK"):
-            iso[f"{g}_rare_present"] = iso["anon_id"].map(pres).fillna(0.0)
-        else:
-            iso[f"{g}_rare_disruption"] = iso["anon_id"].map(dmax).fillna(0.0)
-
-    for col, g, aa in [
-        ("bg_mmpL5_Thr794Ile", "mmpL5", "T794I"),
-        ("bg_mmpL5_Asp767Asn", "mmpL5", "D767N"),
-        ("bg_mtrB_Met517Leu", "mtrB", "M517L"),
-        ("bg_mtrB_Pro18Ser", "mtrB", "P18S"),
-        ("bg_glpK_Val460Ala", "glpK", "V460A"),
-    ]:
-        s_ids = set(df[(df["gene"] == g) & (df["aa1"] == aa)]["anon_id"])
-        iso[col] = iso["anon_id"].isin(s_ids).astype(float)
-
-    eff_loc = np.maximum(iso["mmpL5_rare_disruption"].astype(float), iso["mmpS5_rare_disruption"].astype(float))
-    iso["epi_Rv0678_x_efflux"] = iso["Rv0678_rare_disruption"].astype(float) * eff_loc
-
-    feat_cols = [
-        "Rv0678_rare_disruption", "atpE_aff_or_dis", "pepQ_rare_disruption",
-        "mmpL5_rare_disruption", "mmpS5_rare_disruption", "Rv1979c_rare_present", "glpK_rare_present",
-        "bg_mmpL5_Thr794Ile", "bg_mmpL5_Asp767Asn", "bg_mtrB_Met517Leu", "bg_mtrB_Pro18Ser", "bg_glpK_Val460Ala",
-        "epi_Rv0678_x_efflux",
-    ]
-
-    # Fit EXACT unified 13-feature CRyPTIC RidgeCV model
-    cryp = pd.read_csv(CRYP_PATH, low_memory=False)
-    eff_cryp = np.maximum(cryp["mmpL5_rare_disruption"].astype(float), cryp["mmpS5_rare_disruption"].astype(float))
-    X_tr = pd.DataFrame(
-        {
-            "Rv0678_rare_disruption": cryp["Rv0678_rare_disruption"].astype(float),
-            "atpE_aff_or_dis": np.maximum(cryp["atpE_aff_shift"].astype(float), cryp["atpE_rare_disruption"].astype(float)),
-            "pepQ_rare_disruption": cryp["pepQ_rare_disruption"].astype(float),
-            "mmpL5_rare_disruption": cryp["mmpL5_rare_disruption"].astype(float),
-            "mmpS5_rare_disruption": cryp["mmpS5_rare_disruption"].astype(float),
-            "Rv1979c_rare_present": cryp["Rv1979c_rare_present"].astype(float),
-            "glpK_rare_present": cryp["glpK_rare_present"].astype(float),
-            "bg_mmpL5_Thr794Ile": cryp["bg_mmpL5_p_Thr794Ile"].astype(float),
-            "bg_mmpL5_Asp767Asn": cryp["bg_mmpL5_p_Asp767Asn"].astype(float),
-            "bg_mtrB_Met517Leu": cryp["bg_mtrB_p_Met517Leu"].astype(float),
-            "bg_mtrB_Pro18Ser": cryp["bg_mtrB_p_Pro18Ser"].astype(float),
-            "bg_glpK_Val460Ala": cryp["bg_glpK_p_Val460Ala"].astype(float),
-            "epi_Rv0678_x_efflux": cryp["Rv0678_rare_disruption"].astype(float) * eff_cryp,
-        }
+        iso[f"{g}_rare_disruption"] = iso["anon_id"].map(dmax).fillna(0.0)
+        if g in ("pepQ", "mmpL5", "mmpS5"):
+            lmax = sub.groupby("anon_id")["is_lof"].max()
+            iso[f"{g}_rare_lof"] = iso["anon_id"].map(lmax).fillna(0.0)
+    unmod_ids = set(df.loc[(df["is_rare"] == 1) & (df["is_unmodeled"] == 1), "anon_id"])
+    iso["unmodeled_flag"] = iso["anon_id"].isin(unmod_ids).astype(int)
+    iso["epi_Rv0678_x_efflux"] = iso["Rv0678_rare_disruption"].astype(float) * np.maximum(
+        iso["mmpL5_rare_lof"].astype(float), iso["mmpS5_rare_lof"].astype(float)
     )
-    y_tr = cryp["log2_mic"].astype(float).values
-    y_tr_r = cryp["y_R"].astype(int).values
-    grand_mean = float(y_tr.mean())
-    site_means = pd.Series(y_tr).groupby(cryp["site_id"].astype(str).values).transform("mean").values
-    reg = RidgeCV(alphas=np.logspace(0, 3, 13)).fit(X_tr[feat_cols].values, y_tr - site_means)
-    tr_pred = np.clip(grand_mean + reg.predict(X_tr[feat_cols].values), MIC_MIN_LOG2, MIC_MAX_LOG2)
-    neg_tr = tr_pred[y_tr_r == 0]
-    thr_red = float(np.quantile(neg_tr, 0.990))
-    thr_yel = float(np.quantile(neg_tr, 0.960))
 
-    loc_pred = np.clip(grand_mean + reg.predict(iso[feat_cols].values), MIC_MIN_LOG2, MIC_MAX_LOG2)
+    # Load exact finalized Dual-LM 6-feature pure-genetic model parameters (Table S3)
+    wdf = pd.read_csv(WEIGHTS_PATH)
+    w6 = dict(zip(wdf["feature"], wdf["w_raw_delta_log2_mic"]))
+    base_wt = float(wdf["base_wt_log2_mic"].iloc[0])
+    thr_red = float(wdf["q99_high_conf_R_cutoff"].iloc[0])
+    q_col = "q985_gray_zone_cutoff" if "q985_gray_zone_cutoff" in wdf.columns else "q98_gray_zone_cutoff"
+    thr_yel = float(wdf[q_col].iloc[0])
+    sel_alpha = float(wdf["selected_ridge_alpha"].iloc[0])
+
+    loc_pred = np.clip(
+        base_wt
+        + w6["Rv0678_rare_dual_lm"] * iso["Rv0678_rare_disruption"].values
+        + w6["atpE_rare_dual_lm"] * iso["atpE_rare_disruption"].values
+        + w6["pepQ_rare_lof"] * iso["pepQ_rare_lof"].values
+        + w6["mmpL5_rare_dual_lm"] * iso["mmpL5_rare_disruption"].values
+        + w6["mmpS5_rare_dual_lm"] * iso["mmpS5_rare_disruption"].values
+        + w6["epi_Rv0678_x_efflux"] * iso["epi_Rv0678_x_efflux"].values,
+        MIC_MIN_LOG2,
+        MIC_MAX_LOG2,
+    )
     iso["pred_log2_mic"] = loc_pred
     iso["risk_tier"] = np.where(
-        loc_pred >= thr_red - 1e-9, "High_confidence_R",
+        loc_pred > thr_red, "High_confidence_R",
         np.where(loc_pred > thr_yel, "Gray_zone_alert", "Predicted_S"),
-    )
-    iso["traffic_light"] = np.where(
-        loc_pred >= thr_red - 1e-9, "RED_Confirmed_R",
-        np.where(loc_pred > thr_yel, "YELLOW_GrayZone_Alert", "GREEN_Susceptible"),
     )
     iso.to_csv(RES_DIR / "merged_local_wgs_locked_traffic_light.csv", index=False)
 
-    # Export clean de-identified table of ALL flagged isolates (High_confidence_R & Gray_zone_alert)
-    flagged = iso[iso["risk_tier"] != "Predicted_S"].sort_values("pred_log2_mic", ascending=False).copy()
-    rare_df = df[(df["is_rare"] == 1) & (df["gene"].isin(["Rv0678", "atpE", "pepQ", "mmpL5", "mmpS5", "Rv1979c", "glpK"]))]
-    flag_rows = []
-    for r in flagged.itertuples():
-        sub = rare_df[rare_df["anon_id"] == r.anon_id].sort_values("disruption", ascending=False)
-        drv = sorted(
-            {g for g in ["Rv0678", "atpE", "pepQ"] if getattr(r, f"{g}_rare_disruption" if g != "atpE" else "atpE_aff_or_dis") > 0}
-        )
-        if not drv and r.Rv1979c_rare_present > 0:
-            drv = ["Rv1979c"]
-        if not drv and r.glpK_rare_present > 0:
-            drv = ["glpK"]
-        mut_list = []
-        for mr in sub.itertuples():
-            v_lbl = mr.aa1 if mr.aa1 else str(mr.var_type)
-            mut_list.append(f"{mr.gene}:{v_lbl}({mr.var_type};d={mr.disruption:.2f})")
-        flag_rows.append({
-            "anon_id": r.anon_id,
-            "lineage": r.lineage,
-            "risk_tier": r.risk_tier,
-            "pred_log2_mic": round(float(r.pred_log2_mic), 4),
-            "driving_bdq_genes": ";".join(drv) if drv else "lineage_bg_only",
-            "max_core_disruption": round(float(max(r.Rv0678_rare_disruption, r.atpE_aff_or_dis, r.pepQ_rare_disruption)), 4),
-            "rare_coding_variants": "; ".join(mut_list) if mut_list else "none",
-        })
-    flag_df = pd.DataFrame(flag_rows)
+    rare_5 = df[(df["is_rare"] == 1) & (df["gene"].isin(["Rv0678", "atpE", "pepQ", "mmpL5", "mmpS5"]))]
+
+    def summarize_isos(sub_iso: pd.DataFrame) -> pd.DataFrame:
+        out_rows = []
+        for r in sub_iso.itertuples():
+            sub = rare_5[rare_5["anon_id"] == r.anon_id].sort_values("disruption", ascending=False)
+            drv = sorted({g for g in ["Rv0678", "atpE", "pepQ"] if getattr(r, f"{g}_rare_disruption") > 0})
+            mut_list = []
+            for mr in sub.itertuples():
+                v_lbl = mr.aa1 if mr.aa1 else str(mr.var_type)
+                ev_s = f"evo={mr.evo_delta:.2f};" if pd.notna(mr.evo_delta) else ""
+                mut_list.append(f"{mr.gene}:{v_lbl}({mr.var_type};{ev_s}d={mr.disruption:.3f})")
+            out_rows.append({
+                "anon_id": r.anon_id,
+                "lineage": r.lineage,
+                "risk_tier": r.risk_tier,
+                "pred_log2_mic": round(float(r.pred_log2_mic), 4),
+                "driving_bdq_genes": ";".join(drv) if drv else "none",
+                "max_core_disruption": round(float(max(r.Rv0678_rare_disruption, r.atpE_rare_disruption, r.pepQ_rare_disruption)), 4),
+                "rare_coding_variants": "; ".join(mut_list) if mut_list else "none",
+            })
+        return pd.DataFrame(out_rows)
+
+    flag_df = summarize_isos(iso[iso["risk_tier"] != "Predicted_S"].sort_values("pred_log2_mic", ascending=False))
     flag_df.to_csv(RES_DIR / "merged_local_wgs_flagged_variants.csv", index=False)
 
-    print(f"\n=== UNIFIED 13-FEATURE SHENZHEN ROUTINE WGS SURVEILLANCE (n={len(iso)}) ===")
-    print(f"Full-13 cutoffs: alpha={reg.alpha_:.1f}, q99={thr_red:.4f}, q96={thr_yel:.4f}")
+    rv0678_ids = set(df.loc[(df["gene"] == "Rv0678") & (df["is_rare"] == 1), "anon_id"])
+    rv0678_all = summarize_isos(iso[iso["anon_id"].isin(rv0678_ids)].sort_values("pred_log2_mic", ascending=False))
+    rv0678_all.to_csv(RES_DIR / "merged_local_wgs_rv0678_all13.csv", index=False)
+
+    print(f"\n=== UNIFIED 6-FEATURE PURE-GENETIC SHENZHEN ROUTINE WGS SURVEILLANCE (n={len(iso)}) ===")
+    print(f"alpha={sel_alpha:.4f}, base_wt={base_wt:.4f}, q99={thr_red:.4f}, q98={thr_yel:.4f}")
     vc = iso["risk_tier"].value_counts()
     for k in ["Predicted_S", "Gray_zone_alert", "High_confidence_R"]:
         v = int(vc.get(k, 0))
         print(f"  {k:20s}: {v:4d} ({100.0 * v / len(iso):.2f}%)")
-    print(f"\n=== FLAGGED ISOLATES DE-IDENTIFIED BREAKDOWN (n={len(flag_df)}) ===")
+    print(f"\n=== ALL FLAGGED ISOLATES (n={len(flag_df)}) ===")
     print(flag_df.to_string(index=False))
+    print(f"\n=== ALL {len(rv0678_all)} RARE Rv0678 CODING CARRIERS (incl. Predicted_S) ===")
+    print(rv0678_all.to_string(index=False))
 
 
 if __name__ == "__main__":

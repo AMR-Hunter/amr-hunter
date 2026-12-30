@@ -1,0 +1,11 @@
+gene,n_clean_isolates,rare_coding_carriers,rare_coding_pct,rare_lof_carriers,rare_missense_other_carriers
+Rv0678,712,124,17.42,84,40
+Rv1979c,712,26,3.65,0,26
+lpqB,712,25,3.51,0,25
+mmpL5,712,7,0.98,0,7
+pepQ,712,6,0.84,3,3
+atpE,712,3,0.42,0,3
+mtrA,712,1,0.14,0,1
+mmpS5,712,1,0.14,1,0
+mtrB,712,1,0.14,0,1
+glpK,712,1,0.14,0,1

@@ -1,0 +1,8 @@
+block,group,n_isolates,n_R,metric_1_name,metric_1,metric_2,metric_3_name,metric_3,metric_4,HighConf_R_Sens,HighConf_R_Spec,R_and_GrayZone_Sens,R_and_GrayZone_Spec,core3_wt_R_n,core3_wt_R_pct
+LOSO_Calibration,All_CRyPTIC_n8535,8535,71,Brier_score_vs_null,0.00797,0.00825,MIC_cal_slope_intercept,0.7743,-1.1005,,,,,,
+LOSO_Calibration,Platt_Logistic_ReCal,8535,71,Cal_slope_intercept,0.9606,-0.1881,,,,,,,,,
+WGS_Lineage_Fairness_LOSO,Lineage 1,491,2,HighConf_R_FP_Gray_FP,2.0,6.0,HighConf_R_TP_Gray_TP,1.0,1.0,0.5,0.9959100204498977,0.5,0.9877300613496932,1.0,50.0
+WGS_Lineage_Fairness_LOSO,Lineage 2,3156,34,HighConf_R_FP_Gray_FP,51.0,54.0,HighConf_R_TP_Gray_TP,14.0,16.0,0.4117647058823529,0.9836643177450353,0.47058823529411764,0.982703395259449,17.0,50.0
+WGS_Lineage_Fairness_LOSO,Lineage 3,643,18,HighConf_R_FP_Gray_FP,3.0,11.0,HighConf_R_TP_Gray_TP,6.0,8.0,0.3333333333333333,0.9952,0.4444444444444444,0.9824,10.0,55.6
+WGS_Lineage_Fairness_LOSO,Lineage 4,4229,17,HighConf_R_FP_Gray_FP,53.0,81.0,HighConf_R_TP_Gray_TP,3.0,3.0,0.17647058823529413,0.9874169040835707,0.17647058823529413,0.9807692307692307,14.0,82.4
+WGS_Lineage_Fairness_LOSO,Other/Mixed/Unassigned,16,0,HighConf_R_FP_Gray_FP,0.0,0.0,HighConf_R_TP_Gray_TP,0.0,0.0,,1.0,,1.0,0.0,

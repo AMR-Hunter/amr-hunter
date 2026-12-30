@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RES_DIR = ROOT / "results" / "tables"
 LOSO_PATH = RES_DIR / "merged_zero_leakage_loso_predictions.csv"
 COMMON_PATH = ROOT / "data" / "public" / "cryptic_common_sample_per_isolate_calls.csv"
@@ -99,8 +99,13 @@ def main() -> None:
         if cohort_name == "Matched_n8375":
             rows.append(summarize(cohort_name, "TB_Profiler_v6.7.0_who_v2+", sub["tbp_is_R"].values, y))
             rows.append(summarize(cohort_name, "TB_Profiler_v7.0.1_who_v3", sub["tbp_v7_is_R"].values, y))
-        rows.append(summarize(cohort_name, "AMR_Hunter_ZeroLeak_LOSO_RED", amr_red, y))
-        rows.append(summarize(cohort_name, "AMR_Hunter_ZeroLeak_LOSO_RED_YELLOW", amr_ry, y))
+        rows.append(summarize(cohort_name, "AMR_Hunter_ZeroLeak_LOSO_HighConf_R", amr_red, y))
+        rows.append(summarize(cohort_name, "AMR_Hunter_ZeroLeak_LOSO_R_and_GrayZone", amr_ry, y))
+        # Clinical Hybrid Triage: static catalogue safety net OR AMR-Hunter zero-shot rescue!
+        rows.append(summarize(cohort_name, "Hybrid_WHO_v2_LoF_plus_AMR_Hunter_RY", np.maximum(who_lof, amr_ry), y))
+        if cohort_name == "Matched_n8375":
+            tbp_v7 = sub["tbp_v7_is_R"].values
+            rows.append(summarize(cohort_name, "Hybrid_TB_Profiler_v7_plus_AMR_Hunter_RY", np.maximum(tbp_v7, amr_ry), y))
 
     res_df = pd.DataFrame(rows)
     res_df.to_csv(RES_DIR / "merged_fair_comparator_benchmark.csv", index=False)
@@ -117,6 +122,8 @@ def main() -> None:
         "TB_Profiler_v7.0_WHOv3": m_common["tbp_v7_is_R"].values,
         "AMR_RED": m_common["pred_RED_loso"].values,
         "AMR_RY": m_common["pred_RY_loso"].values,
+        "Hybrid_WHO_AMR": np.maximum(m_common["has_WHO_v2_with_LoF_R"].values, m_common["pred_RY_loso"].values),
+        "Hybrid_TBPv7_AMR": np.maximum(m_common["tbp_v7_is_R"].values, m_common["pred_RY_loso"].values),
     }
     print("\n=== Exact Two-Sided McNemar Tests on Matched n=8,375 ===")
     mcn_rows = []
@@ -127,6 +134,8 @@ def main() -> None:
         ("AMR_RY", "TB_Profiler_v6.7"),
         ("AMR_RED", "TB_Profiler_v7.0_WHOv3"),
         ("AMR_RY", "TB_Profiler_v7.0_WHOv3"),
+        ("Hybrid_WHO_AMR", "WHO_v2_LoF"),
+        ("Hybrid_TBPv7_AMR", "TB_Profiler_v7.0_WHOv3"),
         ("TB_Profiler_v7.0_WHOv3", "TB_Profiler_v6.7"),
         ("TB_Profiler_v6.7", "WHO_v2_LoF"),
     ]:
@@ -140,6 +149,19 @@ def main() -> None:
     mcn_df = pd.DataFrame(mcn_rows)
     mcn_df.to_csv(RES_DIR / "merged_fair_comparator_mcnemar.csv", index=False)
     print(mcn_df.to_string(index=False, float_format=lambda v: f"{v:.4g}"))
+
+    # Exact marginal PPV of Hybrid Triage additions (isolates flagged ONLY by AMR-Hunter!)
+    print("\n=== Hybrid Triage Incremental Marginal PPV (AMR-Hunter-ONLY additions) ===")
+    for label, base_col in [
+        ("Added_over_WHO_v2_LoF", "has_WHO_v2_with_LoF_R"),
+        ("Added_over_TB_Profiler_v7.0.1", "tbp_v7_is_R"),
+    ]:
+        add_mask = (m_common["pred_RY_loso"].values == 1) & (m_common[base_col].values == 0)
+        n_add = int(add_mask.sum())
+        tp_add = int((add_mask & (y == 1)).sum())
+        fp_add = int((add_mask & (y == 0)).sum())
+        ppv_add = 100.0 * tp_add / max(n_add, 1)
+        print(f"  {label:32s}: {tp_add} TP / {fp_add} FP (n={n_add}, marginal PPV = {ppv_add:.2f}%)")
 
 
 if __name__ == "__main__":

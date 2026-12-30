@@ -1,41 +1,44 @@
-unique_id,site_id,bdq_binary_phenotype,bdq_mic,log2_mic,y_R,pred_log2_mic_loso,pred_RED_loso,pred_RY_loso,risk_tier_loso,traffic_light_loso,has_WHO_exact_R,has_WHO_v2_with_LoF_R,tbp_R,tbp_v7_R,mic_bucket,variants_10gene
-site.02.subj.0364.lab.231002-14.iso.1,site.02,R,>2,2.0,1,-4.968501101242422,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
-site.02.subj.0513.lab.241127-14.iso.1,site.02,R,0.5,-1.0,1,-4.424217569216498,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:c.673C>T; mtrB:p.Pro18Ser
-site.02.subj.0856.lab.2013251004.iso.1,site.02,R,0.5,-1.0,1,-4.7896225738258345,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Asp767Asn; Rv0678:p.Leu40Met; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
-site.03.subj.GB-85160118.lab.IML-02002.iso.1,site.03,R,>1,1.0,1,-4.972659296719829,0,0,Predicted_S,GREEN_Susceptible,0,0,1.0,1.0,R_ge2.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Asp767Asn; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
-site.04.subj.00433.lab.703904.iso.1,site.04,R,>2,2.0,1,-4.381127112681472,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
-site.04.subj.00753.lab.705331.iso.1,site.04,R,>2,2.0,1,-4.381127112681472,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
-site.04.subj.00929.lab.716654.iso.1,site.04,R,0.5,-1.0,1,-4.330996644225451,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Asp249Glu; mtrB:p.Met517Leu; glpK:c.1134C>T
-site.04.subj.01493.lab.727254.iso.1,site.04,R,0.5,-1.0,1,-4.330996644225451,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Asp249Glu; mtrB:p.Met517Leu; glpK:c.1134C>T
-site.04.subj.01521.lab.729857.iso.1,site.04,R,0.5,-1.0,1,-4.330996644225451,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Asp249Glu; mtrB:p.Met517Leu; glpK:c.1134C>T
-site.05.subj.CA-0962.lab.CO-15165-18.iso.1,site.05,R,>1,1.0,1,-4.933393746840078,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
-site.06.subj.06TB_1030.lab.06MIL2035.iso.1,site.06,R,1.0,0.0,1,-4.973687836440067,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_1.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
-site.06.subj.06TB_1416.lab.06MIL2694.iso.1,site.06,R,0.5,-1.0,1,-4.300029242743919,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Leu709Ile; mtrB:p.Met517Leu
-site.06.subj.AF11681.lab.06MIL1559.iso.1,site.06,R,1.0,0.0,1,-4.436014091778876,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
-site.06.subj.AF13199.lab.06MIL1560.iso.1,site.06,R,0.5,-1.0,1,-4.276227709350655,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,1.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv0678:p.Leu40Phe; mtrB:p.Met517Leu; glpK:c.1134C>T
-site.06.subj.AF15143.lab.06MIL1545.iso.1,site.06,R,0.5,-1.0,1,-4.276227709350655,0,0,Predicted_S,GREEN_Susceptible,0,0,1.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; atpE:c.54C>A; mtrB:p.Met517Leu; glpK:c.1134C>T
-site.06.subj.IR14.lab.06MIL1838.iso.1,site.06,R,>1,1.0,1,-4.973687836440067,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
-site.06.subj.IR33.lab.06MIL1857.iso.1,site.06,R,>1,1.0,1,-4.973687836440067,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
-site.06.subj.MHL_0151-14.lab.06MIL0847.iso.1,site.06,R,0.5,-1.0,1,-4.276227709350655,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; glpK:c.1134C>T
-site.06.subj.SGD_0026-14.lab.06MIL0269.iso.1,site.06,R,0.5,-1.0,1,-4.276227709350655,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; glpK:c.1134C>T
-site.06.subj.SGD_0084-14.lab.06MIL0410.iso.1,site.06,R,0.5,-1.0,1,-4.276227709350655,0,0,Predicted_S,GREEN_Susceptible,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; glpK:c.1134C>T
-site.06.subj.SGD_0087-14.lab.06MIL0412.iso.1,site.06,R,0.5,-1.0,1,-4.276227709350655,0,0,Predicted_S,GREEN_Susceptible,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu
-site.08.subj.02TB1949.lab.22656.iso.1,site.08,R,1.0,0.0,1,-4.235707755053397,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu
-site.08.subj.05TB31024.lab.1900.iso.1,site.08,R,0.5,-1.0,1,-4.2968877175732985,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
-site.10.subj.BC01591120.lab.BC01591120.iso.1,site.10,R,0.5,-1.0,1,-4.804247703076656,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val
-site.10.subj.CG04456887.lab.CG04456887.iso.1,site.10,R,0.5,-1.0,1,-4.892683406599492,0,0,Predicted_S,GREEN_Susceptible,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Asp286Gly; mtrB:p.Met517Leu; glpK:p.Val460Ala
-site.10.subj.TD02649443.lab.TD02649443.iso.1,site.10,R,0.5,-1.0,1,-4.4828739359452845,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
-site.10.subj.TD02990083.lab.TD02990083.iso.1,site.10,R,0.5,-1.0,1,-4.4828739359452845,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
-site.10.subj.UH01142796.lab.UH01142796.iso.1,site.10,R,0.5,-1.0,1,-4.4828739359452845,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
-site.10.subj.UH01206306.lab.UH01206306.iso.1,site.10,R,0.5,-1.0,1,-4.4828739359452845,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
-site.10.subj.XC00297731.lab.XC00297731.iso.1,site.10,R,0.5,-1.0,1,-5.1209045180277375,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Asp767Asn; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
-site.10.subj.XD01222808.lab.XD01222808.iso.1,site.10,R,0.5,-1.0,1,-4.4828739359452845,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
-site.10.subj.XD02208983.lab.XD02208983.iso.1,site.10,R,0.5,-1.0,1,-5.1209045180277375,0,0,Predicted_S,GREEN_Susceptible,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Asp767Asn; mmpS5:c.-74G>T; Rv0678:c.-11C>A; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
-site.10.subj.XI00147693.lab.XI00147693.iso.1,site.10,R,0.5,-1.0,1,-5.016894201039046,0,0,Predicted_S,GREEN_Susceptible,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
-site.10.subj.YA00015979.lab.YA00015979.iso.1,site.10,R,2.0,1.0,1,-4.971568348975814,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mmpL5:c.1065G>T; mtrB:p.Met517Leu; glpK:p.Glu454fs
-site.10.subj.YA00026182.lab.YA00026182.iso.1,site.10,R,>2,2.0,1,-5.016894201039046,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
-site.10.subj.YA00046803.lab.YA00046803.iso.1,site.10,R,0.5,-1.0,1,-5.016894201039046,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:c.1065G>T; mtrB:p.Met517Leu
-site.10.subj.YA00053964.lab.YA00053964.iso.1,site.10,R,0.5,-1.0,1,-4.804247703076656,0,0,Predicted_S,GREEN_Susceptible,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val
-site.10.subj.YA00131246.lab.YA00131246.iso.1,site.10,R,1.0,0.0,1,-5.1209045180277375,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Asp767Asn; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
-site.14.subj.2738.lab.2738.iso.1,site.14,R,0.5,-1.0,1,-4.641085705556466,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val
-site.14.subj.4247.lab.4247.iso.1,site.14,R,>2,2.0,1,-4.871575979655005,0,0,Predicted_S,GREEN_Susceptible,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu; glpK:p.Thr117Ile
+unique_id,site_id,bdq_binary_phenotype,bdq_mic,log2_mic,y_R,pred_log2_mic_loso,pred_delta_genetic_loso,pred_RED_loso,pred_RY_loso,risk_tier_loso,has_WHO_exact_R,has_WHO_v2_with_LoF_R,tbp_R,tbp_v7_R,mic_bucket,variants_10gene
+site.02.subj.0364.lab.231002-14.iso.1,site.02,R,>2,2.0,1,-4.886209289731796,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
+site.02.subj.0513.lab.241127-14.iso.1,site.02,R,0.5,-1.0,1,-4.886209289731796,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:c.673C>T; mtrB:p.Pro18Ser
+site.02.subj.0943.lab.22A178.iso.1,site.02,R,0.5,-1.0,1,-4.886209289731796,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:p.Pro18Ser; glpK:p.Val192Met
+site.03.subj.GB-85160118.lab.IML-02002.iso.1,site.03,R,>1,1.0,1,-4.768259736944362,0.0,0,0,Predicted_S,0,0,1.0,1.0,R_ge2.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Asp767Asn; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
+site.04.subj.00433.lab.703904.iso.1,site.04,R,>2,2.0,1,-4.811817411825211,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
+site.04.subj.00753.lab.705331.iso.1,site.04,R,>2,2.0,1,-4.811817411825211,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
+site.04.subj.00929.lab.716654.iso.1,site.04,R,0.5,-1.0,1,-4.811817411825211,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Asp249Glu; mtrB:p.Met517Leu; glpK:c.1134C>T
+site.04.subj.01493.lab.727254.iso.1,site.04,R,0.5,-1.0,1,-4.811817411825211,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Asp249Glu; mtrB:p.Met517Leu; glpK:c.1134C>T
+site.04.subj.01521.lab.729857.iso.1,site.04,R,0.5,-1.0,1,-4.811817411825211,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Asp249Glu; mtrB:p.Met517Leu; glpK:c.1134C>T
+site.05.subj.CA-0962.lab.CO-15165-18.iso.1,site.05,R,>1,1.0,1,-4.795463082733724,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
+site.06.subj.06TB_1030.lab.06MIL2035.iso.1,site.06,R,1.0,0.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_1.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
+site.06.subj.06TB_1416.lab.06MIL2694.iso.1,site.06,R,0.5,-1.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Leu709Ile; mtrB:p.Met517Leu
+site.06.subj.AF11681.lab.06MIL1559.iso.1,site.06,R,1.0,0.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
+site.06.subj.AF15143.lab.06MIL1545.iso.1,site.06,R,0.5,-1.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,1.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; atpE:c.54C>A; mtrB:p.Met517Leu; glpK:c.1134C>T
+site.06.subj.D156716.lab.06MIL1347.iso.1,site.06,R,1.0,0.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; glpK:c.1134C>T; glpK:c.510C>T
+site.06.subj.IR14.lab.06MIL1838.iso.1,site.06,R,>1,1.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
+site.06.subj.IR33.lab.06MIL1857.iso.1,site.06,R,>1,1.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
+site.06.subj.MHL_0151-14.lab.06MIL0847.iso.1,site.06,R,0.5,-1.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; glpK:c.1134C>T
+site.06.subj.SGD_0026-14.lab.06MIL0269.iso.1,site.06,R,0.5,-1.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; glpK:c.1134C>T
+site.06.subj.SGD_0084-14.lab.06MIL0410.iso.1,site.06,R,0.5,-1.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; glpK:c.1134C>T
+site.06.subj.SGD_0087-14.lab.06MIL0412.iso.1,site.06,R,0.5,-1.0,1,-4.877517391232926,0.0,0,0,Predicted_S,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu
+site.08.subj.02TB1949.lab.22656.iso.1,site.08,R,1.0,0.0,1,-4.794738904382066,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu
+site.08.subj.05TB31024.lab.1900.iso.1,site.08,R,0.5,-1.0,1,-4.794738904382066,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
+site.10.subj.BC01591120.lab.BC01591120.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val
+site.10.subj.BC01599194.lab.BC01599194.iso.1,site.10,R,1.0,0.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,1.0,1.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; glpK:c.1134C>T; glpK:c.1102C>T
+site.10.subj.CG04456887.lab.CG04456887.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Asp286Gly; mtrB:p.Met517Leu; glpK:p.Val460Ala
+site.10.subj.TD02649443.lab.TD02649443.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
+site.10.subj.TD02990083.lab.TD02990083.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
+site.10.subj.UH01142796.lab.UH01142796.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
+site.10.subj.UH01206306.lab.UH01206306.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
+site.10.subj.UH01321957.lab.UH01321957.iso.1,site.10,R,1.0,0.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,1,1.0,1.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; pepQ:p.Val273fs; mtrB:p.Met517Leu
+site.10.subj.XC00297731.lab.XC00297731.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Asp767Asn; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
+site.10.subj.XD01222808.lab.XD01222808.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; Rv1979c:p.Arg409Gln; mtrB:p.Met517Leu
+site.10.subj.XD02208983.lab.XD02208983.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Asp767Asn; mmpS5:c.-74G>T; Rv0678:c.-11C>A; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
+site.10.subj.XI00147693.lab.XI00147693.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
+site.10.subj.YA00015979.lab.YA00015979.iso.1,site.10,R,2.0,1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mmpL5:c.1065G>T; mtrB:p.Met517Leu; glpK:p.Glu454fs
+site.10.subj.YA00026182.lab.YA00026182.iso.1,site.10,R,>2,2.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu
+site.10.subj.YA00046803.lab.YA00046803.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val; mmpL5:c.1065G>T; mtrB:p.Met517Leu
+site.10.subj.YA00053964.lab.YA00053964.iso.1,site.10,R,0.5,-1.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,1.0,1.0,R_0.5,mmpL5:p.Ile948Val
+site.10.subj.YA00127802.lab.YA00127802.iso.1,site.10,R,1.0,0.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,1.0,1.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mtrB:p.Met517Leu; glpK:c.1134C>T; glpK:c.1102C>T
+site.10.subj.YA00131246.lab.YA00131246.iso.1,site.10,R,1.0,0.0,1,-4.941592779850818,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_1.0,mmpL5:p.Ile948Val; mmpL5:p.Thr794Ile; mmpL5:p.Asp767Asn; mtrB:p.Met517Leu; mtrB:p.Pro18Ser
+site.14.subj.2738.lab.2738.iso.1,site.14,R,0.5,-1.0,1,-4.85985013193709,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_0.5,mmpL5:p.Ile948Val
+site.14.subj.4247.lab.4247.iso.1,site.14,R,>2,2.0,1,-4.85985013193709,0.0,0,0,Predicted_S,0,0,0.0,0.0,R_ge2.0,mmpL5:p.Ile948Val; mtrB:p.Met517Leu; glpK:p.Thr117Ile

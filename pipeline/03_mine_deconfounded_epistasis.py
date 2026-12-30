@@ -18,7 +18,7 @@ import pandas as pd
 from scipy import stats
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RESULTS_DIR = ROOT / "results" / "tables"
 ISO_PATH = RESULTS_DIR / "cryptic_gene_burden_matrix.csv"
 VAR_PATH = RESULTS_DIR / "cryptic_variants_enriched.csv"
@@ -88,7 +88,22 @@ def main() -> None:
                 continue
             x = df[col].astype(float).values
             n_pos = int((x > 0).sum())
+            satdb_mod = 1 if (mode != "reg" or g == "Rv0678") else 0
             if n_pos < 5:
+                # Explicitly emit lpqB rare_coding & Rv0678 reg rows for Table S1/S2 completeness
+                if (g == "lpqB" and mode == "rare_disruption") or (g == "Rv0678" and mode == "reg"):
+                    main_rows.append({
+                        "gene": g,
+                        "feature": mode,
+                        "satdb_modeled": satdb_mod,
+                        "n_carriers": n_pos,
+                        "n_R_carriers": int(df.loc[x > 0, "y_R"].sum()) if n_pos > 0 else 0,
+                        "R_rate_pct": (100.0 * int(df.loc[x > 0, "y_R"].sum()) / n_pos) if n_pos > 0 else np.nan,
+                        "delta_log2_mic": np.nan,
+                        "se": np.nan,
+                        "p_value": np.nan,
+                        "note": "No rare coding carriers in CRyPTIC" if n_pos == 0 else "Fewer than 5 carriers (<5; underpowered)",
+                    })
                 continue
             X = np.column_stack([C, x])
             beta, se, pval = ols_t_test(y_mic, X, X.shape[1] - 1)
@@ -96,16 +111,20 @@ def main() -> None:
             main_rows.append({
                 "gene": g,
                 "feature": mode,
+                "satdb_modeled": satdb_mod,
                 "n_carriers": n_pos,
                 "n_R_carriers": r_in_pos,
                 "R_rate_pct": 100.0 * r_in_pos / n_pos,
                 "delta_log2_mic": beta,
                 "se": se,
                 "p_value": pval,
+                "note": "Modeled in BDQ-SatDB" if satdb_mod == 1 else "Exploratory upstream scan (not scored in BDQ-SatDB)",
             })
     main_df = pd.DataFrame(main_rows)
-    main_df["fdr_q"] = bh_fdr(main_df["p_value"].values)
-    main_df = main_df.sort_values("p_value")
+    valid_p = main_df["p_value"].notna()
+    main_df["fdr_q"] = np.nan
+    main_df.loc[valid_p, "fdr_q"] = bh_fdr(main_df.loc[valid_p, "p_value"].values)
+    main_df = main_df.sort_values("p_value", na_position="last")
     main_df.to_csv(RESULTS_DIR / "deconfounded_main_effects_mic.csv", index=False)
     print("\n=== Deconfounded Single-Gene Main Effects on log2(MIC) (top 15) ===")
     print(main_df.head(15).to_string(index=False, float_format=lambda v: f"{v:.4g}"))

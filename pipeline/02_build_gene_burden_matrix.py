@@ -11,8 +11,9 @@ import numpy as np
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = ROOT / "data" / "public" / "amr_hunter_db_final.db"
+ESM2_PATH = ROOT / "data" / "public" / "esm2_bdq_satdb_scores.csv"
 VAR_CALLS_PATH = (
     ROOT / "data" / "public" / "final_external_bdq_phenotype_validation_variant_calls.csv"
 )
@@ -131,7 +132,21 @@ def main() -> None:
         )
     )
 
-    # Export explicit atpE canonical comparison table (Evo 2 vs. monomeric Boltz-2 log10(IC50 uM))
+    # Load zero-shot ESM-2 (650M & 3B) masked-marginal LLR scores if present
+    esm2_df = pd.read_csv(ESM2_PATH) if ESM2_PATH.exists() else None
+    if esm2_df is not None:
+        esm2_df["aa_norm"] = esm2_df["aa_change"].map(normalize_aa)
+        db_aa = db_aa.merge(
+            esm2_df[["gene", "aa_norm", "esm2_650m_llr", "esm2_3b_llr"]],
+            on=["gene", "aa_norm"],
+            how="left",
+        )
+        print(f"Merged ESM-2 scores from {ESM2_PATH.name}: {db_aa['esm2_650m_llr'].notna().sum():,} AA matches")
+    else:
+        db_aa["esm2_650m_llr"] = np.nan
+        db_aa["esm2_3b_llr"] = np.nan
+
+    # Export explicit atpE canonical comparison table (Evo 2 vs. ESM-2 650M/3B vs. monomeric Boltz-2 log10(IC50 uM))
     atpe_syn_mask = (
         (db_mut["gene"] == "atpE")
         & (db_mut["region_type"] == "CDS")
@@ -157,15 +172,36 @@ def main() -> None:
         )
         .rename(columns={"aa_change": "variant", "boltz_aff": "boltz_aff_log10_ic50_uM"})
     )
+    if esm2_df is not None:
+        e_atpe = esm2_df[(esm2_df["gene"] == "atpE") & (esm2_df["aa_change"].isin(known_atpe))][
+            ["aa_change", "esm2_650m_llr", "esm2_3b_llr"]
+        ].rename(columns={"aa_change": "variant"})
+        atpe_ctrl = atpe_ctrl.merge(e_atpe, on="variant", how="left")
+    else:
+        atpe_ctrl["esm2_650m_llr"] = np.nan
+        atpe_ctrl["esm2_3b_llr"] = np.nan
     atpe_ctrl["role"] = atpe_ctrl["variant"].map(role_map)
+    esm_p99_3b_ctrl = (
+        float(np.quantile(np.clip(-esm2_df["esm2_3b_llr"].dropna().values, 0.0, None), 0.99))
+        if esm2_df is not None else 15.0
+    )
     atpe_ctrl["evo_disruption_scaled"] = np.clip(-atpe_ctrl["evo_delta"], 0.0, 15.0) / 15.0
+    atpe_ctrl["esm2_650m_disruption_scaled"] = np.clip(-atpe_ctrl["esm2_650m_llr"], 0.0, 15.0) / 15.0
+    atpe_ctrl["esm2_3b_disruption_scaled"] = np.clip(-atpe_ctrl["esm2_3b_llr"], 0.0, 15.0) / 15.0
+    atpe_ctrl["esm2_3b_p99_scaled"] = np.clip(-atpe_ctrl["esm2_3b_llr"], 0.0, esm_p99_3b_ctrl) / esm_p99_3b_ctrl
+    atpe_ctrl["dual_lm_disruption_scaled"] = 0.5 * (
+        atpe_ctrl["evo_disruption_scaled"] + atpe_ctrl["esm2_3b_p99_scaled"]
+    )
     atpe_ctrl["wt_syn_median_affinity"] = wt_aff_atpe_syn
     atpe_ctrl["delta_log10_ic50_mt_minus_wt"] = atpe_ctrl["boltz_aff_log10_ic50_uM"] - atpe_ctrl["wt_syn_median_affinity"]
     atpe_ctrl["boltz_affinity_shift_scaled"] = np.clip(atpe_ctrl["delta_log10_ic50_mt_minus_wt"] / 0.25, 0.0, 1.0)
-    atpe_ctrl = atpe_ctrl.sort_values(["evo_disruption_scaled", "delta_log10_ic50_mt_minus_wt"], ascending=[False, False])
+    atpe_ctrl = atpe_ctrl.sort_values(["dual_lm_disruption_scaled", "evo_disruption_scaled"], ascending=[False, False])
     atpe_ctrl[[
-        "variant", "role", "evo_delta", "evo_disruption_scaled", "boltz_plddt",
-        "boltz_aff_log10_ic50_uM", "wt_syn_median_affinity",
+        "variant", "role", "evo_delta", "evo_disruption_scaled",
+        "esm2_650m_llr", "esm2_650m_disruption_scaled",
+        "esm2_3b_llr", "esm2_3b_disruption_scaled", "esm2_3b_p99_scaled",
+        "dual_lm_disruption_scaled",
+        "boltz_plddt", "boltz_aff_log10_ic50_uM", "wt_syn_median_affinity",
         "delta_log10_ic50_mt_minus_wt", "boltz_affinity_shift_scaled",
     ]].to_csv(RESULTS_DIR / "merged_atpe_boltz_positive_controls.csv", index=False)
 
@@ -219,16 +255,77 @@ def main() -> None:
         m["evidence_code"].astype(str).str.contains("SYNONYMOUS", na=False)
     ).astype(int)
 
-    # Continuous variant-level functional disruption scores (zero-shot, strictly from Evo 2 + Boltz-2 + consequence):
-    # 1) evo_disruption: -evo_delta clipped at [0, 15] / 15 -> [0, 1]; LoF gets 1.0, inframe_indel gets 0.6 if missing
+    # Continuous variant-level functional disruption scores (zero-shot, strictly from foundation models + consequence):
+    # 1) evo_disruption: -evo_delta clipped at [0, 15] / 15 -> [0, 1]
+    #    Essential-gene rule: do NOT assign canonical LoF=1.0 to atpE (LoF is lethal, not resistance).
+    is_essential_atpe = (m["gene"] == "atpE")
     evo_raw = np.where(m["evo_delta"].notna(), np.clip(-m["evo_delta"], 0.0, 15.0) / 15.0, np.nan)
+    m["evo_disruption_raw"] = np.where(np.isnan(evo_raw), 0.0, evo_raw)
     m["evo_disruption"] = evo_raw
-    m.loc[m["is_lof"] == 1, "evo_disruption"] = np.maximum(
-        m.loc[m["is_lof"] == 1, "evo_disruption"].fillna(0.0), 1.0
+    m.loc[(m["is_lof"] == 1) & (~is_essential_atpe), "evo_disruption"] = np.maximum(
+        m.loc[(m["is_lof"] == 1) & (~is_essential_atpe), "evo_disruption"].fillna(0.0), 1.0
     )
-    m.loc[(m["is_inframe"] == 1) & (m["evo_disruption"].isna()), "evo_disruption"] = 0.60
+    m.loc[(m["is_lof"] == 1) & is_essential_atpe, "evo_disruption"] = 0.0
+    # Unmodeled in-frame indels are flagged Indeterminate_Unmodeled (score 0.0, NOT arbitrary 0.60!)
+    m["has_unmodeled_inframe"] = ((m["is_inframe"] == 1) & (m["evo_delta"].isna()) & (m["esm2_3b_llr"].isna())).astype(int)
+    m.loc[m["is_inframe"] == 1, "evo_disruption"] = m.loc[m["is_inframe"] == 1, "evo_disruption"].fillna(0.0)
     m.loc[m["is_synonymous"] == 1, "evo_disruption"] = 0.0
     m["evo_disruption"] = m["evo_disruption"].fillna(0.0)
+
+    # 1b) ESM-2 (650M & 3B) disruption scores: BOTH shared /15 AND phenotype-blind per-model p99 scaling
+    #     (p99 computed strictly from BDQ-SatDB, zero CRyPTIC phenotype leakage!)
+    esm_p99_650 = float(np.quantile(np.clip(-esm2_df["esm2_650m_llr"].dropna().values, 0.0, None), 0.99))
+    esm_p99_3b = float(np.quantile(np.clip(-esm2_df["esm2_3b_llr"].dropna().values, 0.0, None), 0.99))
+    print(f"Phenotype-blind ESM-2 BDQ-SatDB p99(-LLR): 650M={esm_p99_650:.3f}, 3B={esm_p99_3b:.3f}")
+    # Exact saturation fractions (d == 1.0) on BDQ-SatDB core-5 missense SNVs
+    core5_sat = db_mut[
+        db_mut["gene"].isin(["atpE", "Rv0678", "pepQ", "mmpL5", "mmpS5"])
+        & (db_mut["region_type"].astype(str).str.upper() == "CDS")
+        & db_mut["aa_change"].notna()
+        & (~db_mut["aa_change"].astype(str).str.contains(r"\*|fs|Ter|syn", case=False, na=False))
+    ]
+    evo_sat_pct = 100.0 * (np.clip(-core5_sat["evo_delta"].dropna().values, 0.0, None) >= 15.0).mean()
+    e650_vals = np.clip(-esm2_df["esm2_650m_llr"].dropna().values, 0.0, None)
+    e3b_vals = np.clip(-esm2_df["esm2_3b_llr"].dropna().values, 0.0, None)
+    print(
+        f"BDQ-SatDB core-5 missense saturation (d==1.0): "
+        f"Evo2(/15)={evo_sat_pct:.2f}% | "
+        f"ESM2_650M(/15)={100.0*(e650_vals>=15.0).mean():.2f}% (p99={100.0*(e650_vals>=esm_p99_650).mean():.2f}%) | "
+        f"ESM2_3B(/15)={100.0*(e3b_vals>=15.0).mean():.2f}% (p99={100.0*(e3b_vals>=esm_p99_3b).mean():.2f}%)"
+    )
+    for ecol, outcol, denom in [
+        ("esm2_650m_llr", "esm2_650m_disruption", 15.0),
+        ("esm2_3b_llr", "esm2_3b_disruption", 15.0),
+        ("esm2_650m_llr", "esm2_650m_qscale", esm_p99_650),
+        ("esm2_3b_llr", "esm2_3b_qscale", esm_p99_3b),
+    ]:
+        eraw = np.where(m[ecol].notna(), np.clip(-m[ecol], 0.0, denom) / denom, np.nan)
+        m[outcol] = eraw
+        m.loc[(m["is_lof"] == 1) & (~is_essential_atpe), outcol] = np.maximum(
+            m.loc[(m["is_lof"] == 1) & (~is_essential_atpe), outcol].fillna(0.0), 1.0
+        )
+        m.loc[(m["is_lof"] == 1) & is_essential_atpe, outcol] = 0.0
+        m.loc[m["is_synonymous"] == 1, outcol] = 0.0
+        m[outcol] = m[outcol].fillna(0.0)
+
+    # 1c) Dual-LM (Evo 2 + ESM-2 3B phenotype-blind p99) mean ensemble disruption score (AMR-Hunter Dual-LM)
+    #     Mean of whichever scores are available (natively rescues MNVs scored by ESM-2 3B alone!);
+    #     non-essential canonical LoF = 1.0, essential atpE LoF = 0.0, unmodeled in-frame indels = 0.0.
+    e_raw_arr = np.where(m["evo_delta"].notna(), np.clip(-m["evo_delta"], 0.0, 15.0) / 15.0, np.nan)
+    s3_raw_arr = np.where(m["esm2_3b_llr"].notna(), np.clip(-m["esm2_3b_llr"], 0.0, esm_p99_3b) / esm_p99_3b, np.nan)
+    dual_raw = np.where(
+        np.isfinite(e_raw_arr) & np.isfinite(s3_raw_arr),
+        0.5 * (e_raw_arr + s3_raw_arr),
+        np.where(np.isfinite(e_raw_arr), e_raw_arr, np.where(np.isfinite(s3_raw_arr), s3_raw_arr, np.nan)),
+    )
+    m["dual_lm_disruption_raw"] = np.where(np.isnan(dual_raw), 0.0, dual_raw)
+    m["dual_lm_disruption"] = m["dual_lm_disruption_raw"].copy()
+    m.loc[(m["is_lof"] == 1) & (~is_essential_atpe), "dual_lm_disruption"] = np.maximum(
+        m.loc[(m["is_lof"] == 1) & (~is_essential_atpe), "dual_lm_disruption"], 1.0
+    )
+    m.loc[(m["is_lof"] == 1) & is_essential_atpe, "dual_lm_disruption"] = 0.0
+    m.loc[m["is_synonymous"] == 1, "dual_lm_disruption"] = 0.0
+    m.loc[m["is_synonymous"] == 1, "dual_lm_disruption_raw"] = 0.0
 
     # 2) boltz_disruption: drop in min(ptm, iptm) or plddt relative to WT, scaled to [0, 1]
     core_mt = np.fmin(m["boltz_ptm"], m["boltz_iptm"])
@@ -238,10 +335,13 @@ def main() -> None:
     delta_core = np.clip(core_wt - core_mt, 0.0, 0.30) / 0.30
     delta_plddt = np.clip(m["wt_plddt"] - m["boltz_plddt"], 0.0, 0.25) / 0.25
     boltz_dis = np.nanmax(np.vstack([delta_core, delta_plddt]), axis=0)
-    m["boltz_disruption"] = np.where(np.isnan(boltz_dis), 0.0, boltz_dis)
-    m.loc[m["is_lof"] == 1, "boltz_disruption"] = np.maximum(
-        m.loc[m["is_lof"] == 1, "boltz_disruption"], 1.0
+    m["boltz_disruption_raw"] = np.where(np.isnan(boltz_dis), 0.0, boltz_dis)
+    m.loc[m["is_synonymous"] == 1, "boltz_disruption_raw"] = 0.0
+    m["boltz_disruption"] = m["boltz_disruption_raw"].copy()
+    m.loc[(m["is_lof"] == 1) & (~is_essential_atpe), "boltz_disruption"] = np.maximum(
+        m.loc[(m["is_lof"] == 1) & (~is_essential_atpe), "boltz_disruption"], 1.0
     )
+    m.loc[(m["is_lof"] == 1) & is_essential_atpe, "boltz_disruption"] = 0.0
     m.loc[m["is_synonymous"] == 1, "boltz_disruption"] = 0.0
 
     # 3) atpE affinity shift (official Boltz-2 log10(IC50 in uM): HIGHER = weaker BDQ binding = resistance escape)
@@ -251,17 +351,25 @@ def main() -> None:
         0.0,
     )
 
-    # 4) Unified zero-shot variant disruption score ∈ [0, 1]
-    # Combines sequence evolutionary constraint (Evo 2) + structural collapse (Boltz-2) + LoF
-    m["disruption_score"] = np.clip(
+    # 3b) Fair matched-subset Evo 2 score strictly masked to Boltz-2-modeled variants (ΔEvo > -8.0, no LoF)
+    has_blz_cov = m["boltz_ptm"].notna() | ((m["gene"] == "atpE") & m["boltz_aff"].notna())
+    m["evo_matched_boltz"] = np.where(
+        has_blz_cov & (m["is_lof"] == 0) & (m["is_synonymous"] == 0) & (m["region_type"].astype(str).str.upper() == "CDS"),
+        m["evo_disruption_raw"].fillna(0.0),
+        0.0,
+    )
+
+    # 4) Separate deployed Evo 2 + LoF score vs. combined Evo 2 + Boltz-2 + LoF score (for ablation)
+    m["evo_boltz_disruption"] = np.clip(
         np.maximum.reduce([
             m["evo_disruption"].values,
             m["boltz_disruption"].values,
-            m["is_lof"].values.astype(float),
+            m["affinity_shift"].values,
         ]),
         0.0,
         1.0,
     )
+    m["disruption_score"] = np.clip(m["evo_disruption"].values, 0.0, 1.0)
 
     # Print match audit
     valid = m[m["gene"].notna()]
@@ -292,6 +400,7 @@ def main() -> None:
     iso["log2_mic"] = [t[0] for t in mic_parsed]
     iso["mic_censor"] = [t[1] for t in mic_parsed]
     iso["v1_pred_R"] = (iso["amr_hunter_isolate_prediction"] == "R").astype(int)
+    print(f"\nCRyPTIC MIC censoring counts (-1=left '<=', 0=exact, +1=right '>'): {iso['mic_censor'].value_counts().sort_index().to_dict()}")
 
     # Identify high-frequency lineage/background polymorphisms (>5% allele frequency in cohort)
     # so we can separate lineage-tagging background variants from rare/functional disruption!
@@ -340,7 +449,19 @@ def main() -> None:
         )
         g_rare = sub_rare.groupby("unique_id").agg(
             **{
-                f"{gene}_rare_disruption": ("disruption_score", "max"),
+                f"{gene}_rare_disruption": ("evo_disruption", "max"),
+                f"{gene}_rare_evo_raw": ("evo_disruption_raw", "max"),
+                f"{gene}_rare_evo_matched_boltz": ("evo_matched_boltz", "max"),
+                f"{gene}_rare_evo_boltz": ("evo_boltz_disruption", "max"),
+                f"{gene}_rare_esm2_650m": ("esm2_650m_disruption", "max"),
+                f"{gene}_rare_esm2_3b": ("esm2_3b_disruption", "max"),
+                f"{gene}_rare_esm2_650m_qscale": ("esm2_650m_qscale", "max"),
+                f"{gene}_rare_esm2_3b_qscale": ("esm2_3b_qscale", "max"),
+                f"{gene}_rare_dual_lm": ("dual_lm_disruption", "max"),
+                f"{gene}_has_unmodeled_inframe": ("has_unmodeled_inframe", "max"),
+                f"{gene}_rare_boltz": ("boltz_disruption", "max"),
+                f"{gene}_rare_boltz_raw": ("boltz_disruption_raw", "max"),
+                f"{gene}_rare_lof": ("is_lof", "max"),
                 f"{gene}_rare_present": ("mutation", lambda s: 1),
             }
         )
@@ -353,6 +474,16 @@ def main() -> None:
     iso_full = iso.merge(gene_matrix, left_on="unique_id", right_index=True, how="left")
     fill_cols = [c for c in gene_matrix.columns]
     iso_full[fill_cols] = iso_full[fill_cols].fillna(0.0)
+
+    # Merge official mutually exclusive CRyPTIC WGS lineages (from EMBL-EBI GENOMES.csv.gz + MYKROBE_LINEAGE.csv.gz)
+    lin_path = ROOT / "data" / "public" / "cryptic_official_lineages.csv"
+    if lin_path.exists():
+        lin_df = pd.read_csv(lin_path, low_memory=False).drop_duplicates("unique_id")
+        iso_full = iso_full.merge(lin_df[["unique_id", "lineage_raw", "sublineage_raw", "lineage_main"]], on="unique_id", how="left")
+        iso_full["lineage_main"] = iso_full["lineage_main"].fillna("Other/Mixed/Unassigned")
+        print(f"Merged official CRyPTIC WGS lineages: {iso_full['lineage_main'].value_counts().to_dict()}")
+    else:
+        print(f"WARNING: {lin_path} not found; skipping official lineage merge.")
 
     out_iso = RESULTS_DIR / "cryptic_gene_burden_matrix.csv"
     iso_full.to_csv(out_iso, index=False)

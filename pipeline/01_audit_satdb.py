@@ -10,7 +10,7 @@ import sqlite3
 from pathlib import Path
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = ROOT / "data" / "public" / "amr_hunter_db_final.db"
 RES_DIR = ROOT / "results" / "tables"
 RES_DIR.mkdir(parents=True, exist_ok=True)
